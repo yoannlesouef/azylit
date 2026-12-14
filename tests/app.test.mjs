@@ -170,7 +170,7 @@ test('la navigation illustrée guide sans lecture et la maison arrête le jeu im
   };
   await import('../app/app.js?voice-navigation');
   const click = (action, data = {}) => listeners.click({ target: { closest: () => ({ dataset: { action, ...data } }) }, preventDefault() {} });
-  assert.equal((app.innerHTML.match(/play-button/g) || []).length, 2);
+  assert.equal((app.innerHTML.match(/play-button/g) || []).length, 3);
   assert.match(app.innerHTML, /data-action="discover"[^>]*aria-label="Apprendre[^>]*>[^]*<span>Apprendre<\/span>/);
   assert.ok(!app.innerHTML.includes('LE MONDE DES POSSIBLES'));
   assert.doesNotMatch(app.innerHTML, /home-adjustments|data-action="difficulty"/);

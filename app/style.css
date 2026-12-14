@@ -2404,7 +2404,7 @@ body[data-screen="home"] .child-header.home-header .controls { grid-column:2; gr
   .syllable-count-exercise .answers { grid-template-columns:1fr; max-width:360px; }
 }
 
-/* Two illustrated doors: warm challenges and a cool listening book. */
+/* Illustrated home activities. */
 .home-primary-actions .play-button {
   --activity-edge:#d68b54;
   color:#713b20;
@@ -2439,4 +2439,79 @@ body[data-screen="home"] .child-header.home-header .controls { grid-column:2; gr
   .home-primary-actions svg.activity-art { width:76px; height:61px; }
   .home-primary-actions .play-button > span { font-size:20px; }
   .home-primary-actions .play-button small { font-size:10px; }
+}
+.home-primary-actions .read-button {
+  --activity-edge:#ac88c6;
+  color:#59376e;
+  background:linear-gradient(155deg,#f7efff,#e7d5f8);
+  border-color:#d6b8eb;
+  border-bottom-color:var(--activity-edge);
+}
+@media(max-width:760px) {
+  body[data-screen="home"] .home-primary-actions { gap:8px; max-width:100%; }
+  body[data-screen="home"] .home-primary-actions .play-button { min-width:0; flex:1; padding-inline:2px; }
+  .home-primary-actions .play-button > span { font-size:clamp(15px,4.6vw,21px); }
+  .home-primary-actions .play-button small { display:none; }
+  .home-primary-actions svg.activity-art { width:min(80px,22vw); }
+}
+.books { text-align:center; width:min(100%,760px); margin:0 auto; padding:12px 8px 32px; }
+.books h1 { font-size:clamp(25px,5vw,36px); margin:0 0 20px; }
+.shelf { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.shelf button {
+  --sky:#d7eef8;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  padding:0 0 14px; border-radius:6px 22px 22px 6px; background:white;
+  box-shadow:0 3px white,0 5px #ccd7cf,0 10px 20px #334a4615;
+  border-left:8px solid var(--accent); overflow:hidden;
+}
+.shelf button:nth-child(2n) { --sky:#ffe5bd; }
+.shelf button:nth-child(3n) { --sky:#efdefb; }
+.shelf button:nth-child(4) { --sky:#d5f3d9; }
+.shelf button:nth-child(5) { --sky:#ffdfdc; }
+.cover {
+  width:100%; font-size:clamp(46px,10vmin,82px); line-height:1.55;
+  background:radial-gradient(circle,#ffffffa6 36%,transparent 37%),linear-gradient(150deg,var(--sky),var(--pale));
+}
+.shelf strong { padding:0 7px; font-size:clamp(16px,2.4vw,20px); }
+.shelf small { color:var(--accent); font-weight:bold; margin-top:auto; }
+.books button:hover:not(:disabled) { filter:brightness(.95); }
+.book-tools,.book-bar,.scene { display:flex; align-items:center; justify-content:center; gap:12px; }
+.book-tools button,.book-bar button {
+  background:var(--pale); font-weight:700; padding:12px 16px;
+  border-radius:18px; min-height:50px; box-shadow:0 4px #243d3b24;
+}
+.book-tools button:last-child { background:var(--accent); color:white; }
+.book-tools button:disabled { opacity:.4; cursor:default; }
+.book-bar { justify-content:space-between; }
+.book-bar span,.book-bar button { white-space:nowrap; }
+.books progress { width:100%; accent-color:var(--accent); height:12px; margin:14px 0; }
+.scene {
+  background:radial-gradient(ellipse 75% 42% at 20% 115%,#fff9 99%,transparent),
+    radial-gradient(ellipse 72% 45% at 95% 120%,#ffffff95 99%,transparent),linear-gradient(140deg,var(--pale),#ffefcc);
+  border-radius:36px; gap:6%; padding:8px;
+}
+.scene .hero-art,.finish .hero-art { width:auto; height:clamp(95px,25vh,220px); }
+.scene span { font-size:clamp(65px,16vmin,128px); filter:drop-shadow(0 6px 3px #0001); }
+.books .book-text {
+  font:700 clamp(28px,calc(var(--reading-size) * 1.65),10vw)/var(--reading-line) var(--reading-font);
+  letter-spacing:var(--reading-spacing); margin:16px 0 6px; overflow-wrap:anywhere;
+}
+.book-part { padding:.05em .13em; border-radius:.23em; border-bottom:4px solid currentColor; margin:0 .04em; }
+.book-part:nth-child(even) { color:var(--accent); }
+.book-part.listening { background:#ffdf70; color:#35270c; }
+.word-track { color:var(--accent); margin:12px auto 20px; }
+.finish p { font-size:22px; margin-bottom:22px; }
+@media(max-width:580px) {
+  .shelf { grid-template-columns:repeat(2,1fr); gap:16px 12px; }
+  .books { padding-inline:0; }
+  .book-bar,.book-tools { gap:6px; font-size:14px; }
+  .book-bar button,.book-tools button { padding:8px; min-width:44px; }
+  .book-tools button:last-child { flex:1; }
+}
+@media(max-height:520px) {
+  .books { padding-top:0; }
+  .scene .hero-art { height:68px; }
+  .scene span { font-size:48px; }
+  .books progress,.books .book-text,.word-track { margin:4px 0; }
+  .books .book-text { font-size:30px; }
 }

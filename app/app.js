@@ -1,3 +1,7 @@
+import { writtenParts } from './pronunciation.js';
+import {library} from './books.js';
+import {shelf, reader, position, narration} from './reader.js';
+let bookIndex = 0;
 import {recordedVoiceEntries} from './recorded-content.js';
 import {renderAudioAccess,copyAudioLink} from './audio-access.js';
 import {createVoiceRecordings} from './voice-recordings.js';
@@ -39,7 +43,7 @@ const navigation = createNavigationHistory(window, snapshot => {
   stopLearning(); stopAudio(); clearTimeout(calibrationTimer);
   document.querySelector('dialog[open]')?.close();
   const previousDiscovery = screen === 'discover' ? discoveryState : null;
-  ({screen,step,discoveryState,difficultyReturn} = snapshot);
+  ({screen,step,discoveryState,difficultyReturn,bookIndex} = snapshot);
   const returningToSyllables = screen === 'discover' && discoveryState.page === 'syllables' && previousDiscovery?.page === 'words';
   if (returningToSyllables) { discoveryState.syllableId = previousDiscovery.syllableId; discoveryState.syllableInitial = previousDiscovery.syllableInitial; }
   feedback = null;
@@ -58,7 +62,7 @@ const icon = (name) => ({ audio: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v
 function avatar(h = hero(), big = false, mood = 'neutral') { return companionArt(h, big, mood); }
 function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); storageOK = true; } catch { storageOK = false; } }
 const nextPraiseVariation = createPraiseVariation();
-function speak(text, after = null, onFinished = null, useRecordings = true) {
+function speak(text, after = null, onFinished = null, useRecordings = true, onStart = null) {
   if (!profile.audio) {onFinished?.();return;}
   const file=useRecordings&&typeof window.Audio==='function'?voiceRecordings.next(text):null;
   if(!hasVoice&&!file){stopAudio();speechNotice=true;render();return;}
@@ -81,10 +85,11 @@ function speak(text, after = null, onFinished = null, useRecordings = true) {
   const play=()=>{
     if(request!==speechRequest||settled||!profile.audio)return;
     const utterance=frenchUtterance(text,SpeechSynthesisUtterance,speechSynthesis.getVoices(),profile.settings);
+    if (onStart) utterance.rate = 0.7;
     activeUtterance=utterance;
     utterance.onstart=()=>{
       if(request!==speechRequest||settled||activeUtterance!==utterance)return;
-      playbackStarted();
+      playbackStarted(); onStart?.();
     };
     if(/^Bravo(?:\s|[!,])/.test(text))Object.assign(utterance,nextPraiseVariation(profile.settings.speechRate));
     utterance.onend=finish;
@@ -121,6 +126,8 @@ function speak(text, after = null, onFinished = null, useRecordings = true) {
     speechSynthesis.addEventListener?.('voiceschanged',ready);
     poll=setInterval(ready,200);poll.unref?.();
     timeout=setTimeout(()=>failure({error:'voice-unavailable'}),8000);timeout.unref?.();
+    // For books, wait for French when the browser only lists foreign voices.
+    if (screen === 'reader' && voices.length) return;
     // On Android, getVoices can be empty while speak(lang=fr-FR) already works.
     // Submit during the tap itself to preserve browser user activation.
     play();
@@ -134,7 +141,7 @@ function speak(text, after = null, onFinished = null, useRecordings = true) {
   synthesize();
 }
 
-function stopAudio() { recordedPlayer.stop(); speechRequest++; clearTimeout(praiseTimer); clearTimeout(speechStartTimer); voiceWaitCleanup?.(); if(activeUtterance){activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;activeUtterance=null;} if(hasVoice)speechSynthesis.cancel(); }
+function stopAudio() { clearHighlight(); recordedPlayer.stop(); speechRequest++; clearTimeout(praiseTimer); clearTimeout(speechStartTimer); voiceWaitCleanup?.(); if(activeUtterance){activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;activeUtterance=null;} if(hasVoice)speechSynthesis.cancel(); }
 function playExerciseTarget(question,after=null,onFinished=null){
   if(question.mechanic==='reading'&&profile.session?.helpUsed)return speak(question.text,after);
   if(question.mechanic==='segment'&&profile.session?.helpUsed)return speak(completedText(question),after);
@@ -164,16 +171,18 @@ function header(focus = false) {
   const isHome = screen === 'home';
   const brand = `<div class="brand-with-purpose"><a class="brand" href="#" data-action="home" aria-label="Accueil Azyl.it"><img class="brand-logo" src="/logo.svg" alt="Azyl.it" width="240" height="72"></a>${isHome ? '<a class="parent-purpose" href="/parents/" aria-label="Comprendre la démarche pour apprendre à lire">Apprendre à lire, chacun à son rythme.</a>' : ''}</div>`;
 
-  return `<header class="header child-header ${focus ? 'exercise-header' : isHome ? 'home-header' : 'choice-header'}">${focus ? `<nav class="exercise-navigation" aria-label="Navigation du jeu"><button class="tool exit-picture" data-action="${screen === 'discover' ? 'discovery-home' : 'quit'}" aria-label="${screen === 'discover' ? 'Revenir à l’accueil sans modifier ma mission' : 'Arrêter l’exercice et revenir à l’accueil'}">${picture('home')}</button></nav>` : brand}${controls(focus || screen === 'difficulty' || (screen === 'onboarding' && step === 1))}</header>`;
+  return `<header class="header child-header ${focus ? 'exercise-header' : isHome ? 'home-header' : 'choice-header'}">${focus ? `<nav class="exercise-navigation" aria-label="Navigation du jeu"><button class="tool exit-picture" data-action="${['discover','library','reader'].includes(screen) ? 'discovery-home' : 'quit'}" aria-label="${['discover','library','reader'].includes(screen) ? 'Revenir à l’accueil sans modifier ma mission' : 'Arrêter l’exercice et revenir à l’accueil'}">${picture('home')}</button></nav>` : brand}${controls(focus || screen === 'difficulty' || (screen === 'onboarding' && step === 1))}</header>`;
 }
 function navigationGuidance() {
+  if (screen === 'library') return speak('Choisis une histoire avec ' + hero().name + '.');
+  if (screen === 'reader') return readBook();
   if (screen === 'discover') return speak(discoveryGuidance(discoveryState));
   if (screen === 'mission' || screen === 'calibrate') return actions.repeat();
   if (screen === 'difficulty' || (screen === 'onboarding' && step === 1)) return speak('Choisis ton niveau. ' + complexityLabel() + '. ' + difficultyDescription() + ' Pour revenir, touche la flèche vers la gauche. Touche le moins pour plus facile. Le plus pour plus difficile. ' + (difficultyReturn?.screen === 'mission' ? 'Pour jouer, touche le triangle en bas.' : 'Pour revenir à l’accueil, touche la maison en bas.') + '');
   if (screen === 'onboarding') return speak(step === 0 ? 'Choisis ton compagnon en touchant son image. Puis touche la maison pour revenir à l’accueil.' : 'On commence avec une seule lettre. Touche le grand bouton pour jouer. Pour choisir un autre chemin, touche son image.');
   if (screen === 'celebration') return actions['celebration-audio']();
   if (screen === 'calibrationResult') return actions['calibration-audio']();
-  speak('Touche Jouer pour commencer un jeu, ou Apprendre pour écouter les lettres, les syllabes et les mots.');
+  speak('Touche Jouer pour commencer un jeu, Apprendre pour écouter les lettres, ou Lire pour découvrir une histoire.');
 }
 function playButton(action, label = 'Jouer') { return `<button class="play-button" data-action="${action}" aria-label="${label || 'Jouer avec ce niveau'}">${picture('play')}<span>${label}</span></button>`; }
 function homeActivityButton(learn = false) {
@@ -187,7 +196,7 @@ function homeActivityButton(learn = false) {
 function reading(text, question) {
   const settings = profile.settings;
   let content = readingMarkup(text,settings,question);
-  if (settings.syllables && question.syllables && question.visualAids !== false) content = question.syllables.map((s, i) => `<span class="syllable-${i % 2}">${escape(s)}</span>`).join('');
+  if (settings.syllables && question.syllables && question.visualAids !== false) content = writtenParts(text,question.syllables).map((s, i) => `<span class="syllable-${i % 2}">${escape(s)}</span>`).join('');
   return `<div ${question.ruler && settings.ruler ? 'tabindex="0" role="region" aria-label="Texte à lire. Flèches haut et bas pour déplacer le guide."' : ''} class="reading ${feedback && !feedback.correct ? 'feedback-model' : ''} ${question.foundation ? 'foundation-reading' : ''} ${question.ruler && settings.ruler ? 'ruler' : ''}" style="font-family:${settings.font},sans-serif;font-size:${settings.size}px;letter-spacing:${settings.spacing}em;line-height:${settings.line}">${content}</div>`;
 }
 function render(focus = false) {
@@ -196,13 +205,20 @@ function render(focus = false) {
   for (const [key, value] of Object.entries({ 'reading-font': profile.settings.font+', sans-serif', 'reading-size': profile.settings.size + 'px', 'reading-spacing': profile.settings.spacing + 'em', 'reading-line': profile.settings.line })) document.documentElement.style.setProperty('--' + key, value);
   document.body.dataset.screen = screen;
   document.body.dataset.reducedMotion=String(profile.settings.reducedMotion);
-  const pages = { home, onboarding, mission, celebration, calibrate, calibrationResult, difficulty, discover:discoveryView };
-  app.innerHTML = header(screen === 'mission' || screen === 'calibrate' || screen === 'discover') + renderAudioAccess({userAgent:window.navigator?.userAgent,href:window.location?.href,canSpeak:hasVoice||(typeof window.Audio==='function'&&recordedVoiceEntries.length>0),failed:speechNotice,audio:profile.audio}) + pages[screen]() + (!storageOK ? '<div class="storage-notice" role="status">La sauvegarde sur cet appareil est indisponible. Ta progression reste accessible pendant cette visite.</div>' : '');
-  navigation.sync(screen + (screen === 'discover' ? ':' + discoveryState.page : ''), {screen,step,discoveryState,difficultyReturn});
+  const pages = { home, onboarding, mission, celebration, calibrate, calibrationResult, difficulty, discover:discoveryView,
+    library:()=>shelf(profile,hero()), reader:()=>reader(currentBook(),bookOffset(),hero(),profile.audio) };
+  app.innerHTML = header(screen === 'mission' || screen === 'calibrate' || ['discover','library','reader'].includes(screen)) + renderAudioAccess({userAgent:window.navigator?.userAgent,href:window.location?.href,canSpeak:hasVoice||(typeof window.Audio==='function'&&recordedVoiceEntries.length>0),failed:speechNotice,audio:profile.audio}) + pages[screen]() + (!storageOK ? '<div class="storage-notice" role="status">La sauvegarde sur cet appareil est indisponible. Ta progression reste accessible pendant cette visite.</div>' : '');
+  navigation.sync(screen + (screen === 'discover' ? ':' + discoveryState.page : ''), {screen,step,discoveryState,difficultyReturn,bookIndex});
   if (focus && !document.querySelector('dialog[open]')) document.querySelector('#main')?.focus();
 }
 function home() {
-  return `<main id="main" tabindex="-1" class="child-home hero-home"><h1>À toi de jouer !</h1><section class="hero-launch" aria-label="Choisir une activité"><button class="launch-companion" data-action="change-hero" aria-label="Changer de compagnon. ${hero().name}, ${hero().title.toLowerCase()}, est choisi." title="Changer de compagnon"><span aria-hidden="true">${avatar(hero(), true)}<span class="launch-spark">✦</span><span class="companion-change-badge">↔</span></span></button><div class="home-primary-actions">${homeActivityButton()}${homeActivityButton(true)}</div></section></main><footer class="home-footer"><nav class="adult-header-links" aria-label="Informations pour les adultes"><a href="/demarche/">Notre démarche</a><a class="parents-top-link" href="/parents/">Parents</a><a class="teachers-top-link" href="/enseignants/">Enseignants</a><a class="aesh-top-link" href="/aesh/">AESH</a><a class="ulis-top-link" href="/ulis/">ULIS</a></nav></footer>`;
+  return `<main id="main" tabindex="-1" class="child-home hero-home"><h1>À toi de jouer !</h1><section class="hero-launch" aria-label="Choisir une activité"><button class="launch-companion" data-action="change-hero" aria-label="Changer de compagnon. ${hero().name}, ${hero().title.toLowerCase()}, est choisi." title="Changer de compagnon"><span aria-hidden="true">${avatar(hero(), true)}<span class="launch-spark">✦</span><span class="companion-change-badge">↔</span></span></button><div class="home-primary-actions">${homeActivityButton()}${homeActivityButton(true)}<button class="play-button read-button" data-action="library"><svg class="activity-art" viewBox="0 0 120 96" aria-hidden="true">
+  <circle cx="60" cy="48" r="44" fill="#ffffff85"/>
+  <path d="M7 27Q35 20 60 36Q85 20 113 27V80Q86 73 60 88Q34 73 7 80Z" fill="#754e97"/>
+  <path d="M14 20Q40 16 60 31Q80 16 106 20V71Q83 67 60 81Q37 67 14 71Z" fill="#fffdf3" stroke="#ad82bf" stroke-width="3"/>
+  <path d="M60 32V80M73 40L96 34M73 51L96 45M73 62L90 57" stroke="#c3a6cd" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 29L41 40L53 42L44 51L46 63L36 57L25 63L27 51L18 42L31 40Z" fill="#ffb534"/>
+  <path d="M81 19V41L87 35L93 39V17Z" fill="#ed7775"/></svg><span>Lire</span><small>Mes histoires</small></button></div></section></main><footer class="home-footer"><nav class="adult-header-links" aria-label="Informations pour les adultes"><a href="/demarche/">Notre démarche</a><a class="parents-top-link" href="/parents/">Parents</a><a class="teachers-top-link" href="/enseignants/">Enseignants</a><a class="aesh-top-link" href="/aesh/">AESH</a><a class="ulis-top-link" href="/ulis/">ULIS</a></nav></footer>`;
 }
 function discoveryView() { return renderDiscovery(discoveryState,hasVoice||(typeof window.Audio==='function'&&recordedVoiceEntries.length>0),hero(),discoveryAudioError); }
 function dispatchDiscovery(button) {
@@ -510,7 +526,50 @@ function historyDialog() {
   dialog.showModal();
 }
 function privacy() { confirmAction('Tes données restent ici', 'Ce prototype enregistre uniquement ton compagnon, ton parcours, tes réglages et ta progression dans ce navigateur. Il n’envoie pas ces données à un serveur et ne propose pas encore de code de récupération. Effacer les données du navigateur efface aussi ta progression. Tu peux tout supprimer ici.', 'Effacer ma progression', () => { stopAudio(); profile = freshProfile(); save(); screen = 'home'; render(true); announce('Ta progression a été effacée sur cet appareil.'); }); }
+const currentBook = () => library[profile.hero][bookIndex];
+const bookOffset = () => profile.bookmarks[currentBook().key] || 0;
+let highlighted;
+function clearHighlight() {
+  highlighted?.classList.remove('listening');
+  highlighted = null;
+}
+function readBook() {
+  if (!profile.audio) return;
+  const step = position(currentBook(),bookOffset());
+  if (step.done) return speak('Bravo ! Tu as lu tout le livre !');
+  const queue = narration(step);
+  function play() {
+    clearHighlight();
+    const item = queue.shift();
+    if (!item) return;
+    speak(item.text,null,play,false,()=>{
+      if (item.highlight === undefined) return;
+      highlighted = document.querySelector('#part-' + item.highlight);
+      highlighted?.classList.add('listening');
+    });
+  }
+  play();
+}
+function showBook(offset) {
+  stopAudio();
+  const opening = screen !== 'reader';
+  screen = 'reader';
+  profile.bookmarks[currentBook().key] = offset;
+  save();
+  render(opening);
+  if (!opening) document.querySelector(position(currentBook(),offset).done ? '#main' : '[data-action="next-word"]')?.focus();
+  readBook();
+}
 const actions = {
+  library() { stopAudio(); screen='library'; render(true); navigationGuidance(); },
+  'open-book'(button) {
+    bookIndex = Number(button.dataset.value);
+    showBook(position(currentBook(),bookOffset()).done ? 0 : bookOffset());
+  },
+  'next-word'() { showBook(bookOffset()+1); },
+  'previous-word'() { showBook(Math.max(0,bookOffset()-1)); },
+  'restart-book'() { showBook(0); },
+  'listen-book'() { if (!profile.audio) { profile.audio=true; save(); render(); } readBook(); },
   home() { stopLearning();stopAudio(); clearTimeout(calibrationTimer); screen = 'home'; feedback = null; render(true); navigationGuidance(); },
   discover() { stopAudio(); discoveryState.page = 'hub'; screen = 'discover'; render(true); navigationGuidance(); },
   'discovery-home'() { actions.home(); },
@@ -606,7 +665,7 @@ const actions = {
   'celebration-audio'() { speak('Bravo ! Tu as terminé ta mission. Pour rejouer, touche le triangle. Pour faire une pause, touche la maison.'); }
 };
 app.addEventListener('click', event => { const button = event.target.closest('[data-action]'); if (!button || button.disabled) return; event.preventDefault(); const action = button.dataset.action;
-  const isBack = ['back-complexity'].includes(action) || (action === 'discover-action' && button.dataset.command === 'back');
+  const isBack = (action === 'library' && screen === 'reader') || ['back-complexity'].includes(action) || (action === 'discover-action' && button.dataset.command === 'back');
   if (isBack && navigation.back()) return;
   actions[action]?.(button); });
 document.addEventListener('keydown', event => {

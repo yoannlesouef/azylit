@@ -111,3 +111,68 @@ test('le retour avec historique retrouve la dernière syllabe et sa série ouver
  assert.equal((f.app.innerHTML.match(/aria-expanded="true"/g)||[]).length,1);
  f.click('discover-action','back');assert.match(f.app.innerHTML,/class="discovery-screen discovery-hub"/);
 });
+
+test('Lire synchronise les syllabes, attend le clic et préserve la mission',async()=>{
+ const f=fixture(true,'pirate',true);
+ const active=new Set(), query=document.querySelector;
+ document.querySelector=s=>s.startsWith('#part-')?{classList:{add(){active.add(s);},remove(){active.delete(s);}}}:query(s);
+ await import('../app/app.js?book-controller');
+ const session=f.saved().session;
+ f.click('library');
+ assert.equal(f.app.innerHTML.match(/data-action="open-book"/g).length,6);
+ f.click('open-book',null,'0');
+ const first=f.spoken.at(-1);
+ assert.equal(first.rate,0.7);
+ assert.equal(first.text,'Ma');
+ first.onstart();
+ assert.deepEqual([...active],['#part-0']);
+ first.onend();
+ f.spoken.at(-1).onstart();
+ assert.deepEqual([...active],['#part-1']);
+ f.spoken.at(-1).onend();
+ assert.equal(f.spoken.at(-1).text,'Malo');
+ f.spoken.at(-1).onend();
+ assert.equal(active.size,0);
+ assert.equal(f.saved().bookmarks['pirate-0'],0);
+ f.click('next-word');
+ const stale=f.spoken.at(-1).onend;
+ f.click('library');
+ stale();
+ assert.match(f.app.innerHTML,/Reprendre/);
+ f.click('open-book',null,'0');
+ assert.equal(f.spoken.at(-1).text,'lit');
+ f.click('next-word');f.click('next-word');f.click('next-word');
+ assert.equal(f.spoken.at(-1).text,'Malo lit la carte.');
+ f.click('next-word');
+ assert.match(f.app.innerHTML,/2 \/ 6/);
+ f.click('previous-word');
+ assert.match(f.app.innerHTML,/Malo lit la carte/);
+ assert.deepEqual(f.saved().session,session);
+});
+
+test('Nuage garde son orthographe et attend la voix française pour lire nu puis âge',async()=>{
+ const f=fixture(true,'unicorn');
+ const english={lang:'en-US',name:'English'};
+ const french={lang:'fr-FR',name:'Thomas'};
+ let voices=[english], ready;
+ speechSynthesis.getVoices=()=>voices;
+ speechSynthesis.addEventListener=(_,listener)=>{ready=listener;};
+ await import('../app/app.js?nuage');
+ f.click('library');
+ f.click('open-book',null,'0');
+ const count=f.spoken.length;
+ for(let i=0;i<3;i++) f.click('next-word');
+ assert.equal(f.spoken.length,count);
+ assert.match(f.app.innerHTML,/>nu<\/span><span[^>]+>age<\/span>/);
+ voices=[english,french];
+ ready();
+ for(const text of ['nu','âge','nuage']){
+   const u=f.spoken.at(-1);
+   assert.equal(u.voice,french);
+   assert.equal(u.lang,'fr-FR');
+   assert.equal(u.text,text);
+   u.onend();
+ }
+ f.click('next-word');
+ assert.equal(f.spoken.at(-1).text,'Lumi voit un nuage.');
+});

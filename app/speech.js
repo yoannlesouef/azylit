@@ -1,3 +1,4 @@
+import { speechCue } from './pronunciation.js';
 export const SPEECH_LANGUAGE = 'fr-FR';
 export const DEFAULT_SPEECH_RATE = 0.8;
 export const SPEECH_RATES = [0.7,0.8,0.9];
@@ -25,11 +26,7 @@ export function preferredFrenchVoice(voices, preferred = '') {
 }
 // Slow the delivery without imitating a child by artificially raising the pitch.
 export function frenchUtterance(text, Utterance, voices, settings = {}) {
-  // Familiar French homophones anchor isolated syllables for speech engines.
-  const syllablePronunciations = { fu:'fut', to:'tôt', lo:'lot', pa:'pas' };
-  const key = typeof text === 'string' ? text.trim().toLowerCase() : '';
-  const spokenText = Object.hasOwn(syllablePronunciations, key) ? syllablePronunciations[key] : text;
-  const utterance = new Utterance(spokenText);
+  const utterance = new Utterance(speechCue(text));
   utterance.lang = SPEECH_LANGUAGE;
   utterance.rate = speechRate(settings.speechRate);
   utterance.pitch = 1;

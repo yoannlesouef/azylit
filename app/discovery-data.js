@@ -1,3 +1,4 @@
+import { syllableSound, writtenParts } from './pronunciation.js';
 import { syllableExamples } from './syllable-examples.js';
 import { wordEmoji } from './word-pictures.js';
 // Letter names are deliberately distinct from isolated consonant phonemes.
@@ -893,7 +894,6 @@ export const discoveryWords = entries.flatMap(([notation,emoji]) => {
   seenWords.add(text);
   return [{ id:'w-' + text, text, emoji:wordEmoji(text,emoji), parts }];
 });
-const soundOverrides = { chi:'chie', lis:'lit', til:'ti', let:'lait', vet:'vais', rêt:'raie', mat:'ma', can:'quand', bam:'banc', chan:'champ', gan:'gant', ter:'té', ler:'lé', mer:'mé', noi:'noix', tion:'sion', man:'m’en', pin:'pain', tin:'tain', din:'daim', sin:'saint', lon:'l’on', pis:'pi', bot:'bo', lot:'lo', lat:'la', gat:'ga', ssin:'saint', gi:'ji', ge:'je', xy:'gzi', lli:'li', quai:'ké', che:'cheu', teau:'tôt', reau:'rot', deau:'dos', meau:'mot', phar:'far', zage:'zage', zine:'zine', zette:'zette', qua:'ka', zé:'zé' };
 const syllables = new Map();
 const associatedWords = new Map();
 for (const {syllable,examples} of syllableExamples) {
@@ -906,7 +906,7 @@ for (const {syllable,examples} of syllableExamples) {
     const text = before + target + after;
     let word = discoveryWords.find(item => item.text === text);
     if (!word) {
-      word = {id:'w-' + text,text,emoji:wordEmoji(text),parts:[{text,syllable:null}]};
+      word = {id:'w-' + text,text,emoji:wordEmoji(text),parts:writtenParts(text).map(part=>({text:part,syllable:null}))};
       discoveryWords.push(word);
     }
     const parts = [
@@ -918,7 +918,7 @@ for (const {syllable,examples} of syllableExamples) {
   });
   if (new Set(words.map(word => word.id)).size < 6) throw new Error('Six mots distincts sont nécessaires pour ' + syllable);
   associatedWords.set(syllable,words);
-  syllables.set(syllable,{id:syllable,text:syllable,speech:soundOverrides[syllable] || syllable,words:words.map(word => word.id)});
+  syllables.set(syllable,{id:syllable,text:syllable,speech:syllableSound(syllable),words:words.map(word => word.id)});
 }
 export const discoverySyllables = [...syllables.values()].sort((a,b) => a.text.localeCompare(b.text,'fr'));
 export const syllableFamilies = [
