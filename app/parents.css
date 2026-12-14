@@ -2,3 +2,16 @@
 
 .parent-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px;font-size:13px;color:#687c71}.parent-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}.parent-contents{margin:24px 0;padding:16px 20px;border:1px solid #e0e4d9;border-radius:16px}.parent-contents summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-weight:600;color:#17685b}.parent-contents li{font-size:15px;line-height:1.6}.parent-contents a{display:inline-block;padding-block:6px}.parent-footer{flex-wrap:wrap}
 .parent-brand img{display:block;width:180px;height:54px;object-fit:contain}@media(max-width:600px){.parent-brand img{width:100px;height:30px}}
+
+main > .guide-example {
+  background:#edf4ee;
+  border:0;
+  border-inline-start:4px solid #267263;
+  border-radius:4px 20px 20px 4px;
+  padding:clamp(18px,4vw,32px);
+  margin:24px 0;
+}
+.guide-example h2 { color:#165c50; }
+.guide-example > :last-child, .guide-example li:last-child { margin-bottom:0; }
+.guide-example + section { border-top:0; }
+.guide-example li::marker { color:#17685b; }

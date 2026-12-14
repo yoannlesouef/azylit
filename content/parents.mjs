@@ -1,104 +1,261 @@
-import {inclusionPages} from './inclusion-pages.mjs';
-export const updated = '2026-11-19';
+import { inclusionPages } from './inclusion-pages.mjs';
+
+export const updated = '2026-12-14';
+
 export const faq = [
-  {question:'Quels compagnons l’enfant peut-il choisir ?', answer:'Six compagnons sont disponibles : Lola la licorne, Arthur le chevalier, Alma la princesse, Malo le pirate, Naya la sirène et Pico le dragon. Le choix change les illustrations et les couleurs, sans changer le niveau de lecture ni attribuer une capacité à l’enfant. Il est conservé dans le navigateur.'},
-  {question:'Existe-t-il des informations pour les équipes ULIS et les AESH ?', answer:'Oui. Deux pages dédiées présentent les usages possibles du prototype, ses aides à la navigation et les limites de l’accompagnement et du suivi local. L’enfant garde le même parcours, sans mode handicap, compte professionnel ni validation adulte obligatoire.'},
-  {question:'Le niveau Premiers sons couvre-t-il toutes les lettres ?', answer:'Non. Ce palier comporte 48 exercices : 16 sur a, i, o et u, et 32 sur les débuts de mots, les intrus et le nombre de sons. Les comparaisons utilisent des mots entiers prononcés. Les consonnes isolées enregistrées ne sont pas encore proposées ; leur préparation reste à finaliser. Le nom d’une consonne, comme bé, est différent du phonème à apprendre ; les prochaines étapes nécessitent des prononciations vérifiées. Apprendre propose les noms des 26 lettres, ce qui ne remplace pas ce travail des sons.'},
-  {question:'Azyl.it remplace-t-il un enseignant ou un accompagnement spécialisé ?', answer:'Non. Azyl.it est un prototype d’entraînement à la lecture, pas un outil de diagnostic ni un programme de rééducation validé. Les contenus, les prononciations et l’usage avec les enfants doivent encore être évalués. Le choix des apprentissages reste à adapter avec les adultes et professionnels qui accompagnent l’enfant.'},
-  {question:'Azyl.it peut-il être utilisé par un enseignant ?', answer:'Oui, comme support d’entraînement accompagné après vérification des contenus et de la voix. L’enseignant choisit le niveau et peut consulter l’historique local. Un bilan descriptif local par objectif est disponible dans l’historique adulte. Le prototype ne dispose pas de tableau de bord de classe ni de profils séparés pour plusieurs élèves ; son historique n’est pas une évaluation étalonnée. La page Enseignants précise les usages actuels et les améliorations prévues.'},
-  { question: 'Peut-on explorer les lettres et les syllabes sans lancer une mission ?', answer: 'Oui. Le bouton Apprendre ouvre les 26 lettres, leurs formes complémentaires et une bibliothèque de syllabes associées à au moins six mots chacune. Les lettres sont visibles dans un alphabet aéré et les syllabes ma et mi sont visibles dès l’ouverture. Les autres séries se déplient sur la même page ; une seule série est ouverte à la fois. La ligne on · ou permet d’écouter ces sons. Depuis les mots, une autre syllabe de la série se choisit directement. Toucher une carte permet de l’écouter. Les lettres sont prononcées par leur nom. Le jeu Écoute et trouve invite à retrouver un mot entendu parmi trois mots écrits, sans score ni pénalité. La mission et son historique sont conservés. Seules les syllabes disposant d’au moins six exemples sont proposées. Le catalogue est extensible, sans prétention d’exhaustivité ; les découpages et les prononciations restent à valider pédagogiquement. La voix dépend du navigateur. Son débit est ralenti par défaut ; les réglages adultes permettent de préécouter une voix française et de choisir son rythme.' },
-  { question: 'Le jeu peut-il varier sans changer de niveau ?', answer: 'Oui. Chaque mission choisit huit activités au même palier : dans un catalogue de 364 exercices : 36 pour les lettres, 48 pour les premiers sons, 48 pour les syllabes, 68 pour l’assemblage, puis 68, 48 et 48 dans les trois parcours avancés. Les exercices non terminés auparavant sont prioritaires, puis les moins revus. Les réponses et les cartes peuvent aussi changer de position. Reprendre une mission conserve en revanche son plan exact. Une fois les exemples parcourus, ils reviennent en révision sans augmentation automatique de la complexité.' },
-  { question: 'Mon enfant ne reconnaît pas encore les lettres. Peut-il commencer ?', answer: 'Oui. Le premier jeu montre une seule lettre à retrouver parmi deux propositions. Il ne demande ni de lire un mot ni de connaître le nom de la lettre. Les sons, les syllabes et leur assemblage sont proposés dans des étapes distinctes.' },
-  { question: 'Comment choisir un jeu plus facile ou plus difficile ?', answer: 'Depuis l’accueil ou les outils de l’exercice, ouvrez le choix du jeu. Un aperçu montre l’activité. Le bouton moins propose une étape plus facile et le bouton plus une étape plus difficile. La voix explique chaque changement. Depuis un exercice, le triangle lance ou reprend le jeu au niveau choisi ; depuis l’accueil, la maison valide le choix et revient à l’accueil.' },
-  { question: 'Pourquoi les exercices se ressemblent-ils ?', answer: 'La version de recette contient 364 exercices. Elle combine choix de cartes, phonologie sur des mots, assemblage, lecture flash, séparation de mots, chronologie et lecture déclarée terminée. Les missions varient les exemples avant la révision. Les contenus et l’usage restent à relire et tester ; le nombre d’exercices ne démontre pas une couverture pédagogique complète du CP au CM2.' },
-  { question: 'Que se passe-t-il quand mon enfant se trompe ?', answer: 'Il ne perd ni point ni vie. La proposition déjà essayée devient grisée. Le compagnon, un symbole pour réessayer et une aide orale l’accompagnent. Une aide peut être demandée avec l’ampoule. Dans le choix de syllabes, elle montre un exemple différent pour expliquer le geste, puis ramène au jeu sans attribuer de résultat à cet exemple. Après une réussite, une seule grande flèche permet de continuer.' },
-  { question: 'La progression est-elle conservée sur plusieurs appareils ?', answer: 'Elle est actuellement conservée uniquement dans le navigateur utilisé. Il n’existe pas encore de compte, de synchronisation distante ni de code avatar de récupération. Effacer les données du navigateur peut donc effacer la progression.' },
-  { question: 'Pourquoi la voix change-t-elle selon l’appareil ?', answer: 'Azyl.it utilise les voix françaises du navigateur, avec un débit ralenti par défaut et une préférence pour les voix naturelles ou améliorées. Dans Réglages, Pour les adultes, Voix et rythme, il est possible de choisir une voix française disponible, de la préécouter et de régler trois vitesses lentes. Le rendu dépend de l’appareil : le site ne fournit pas encore une voix d’enfant enregistrée et identique partout. Des enregistrements validés restent à produire. Pour le guidage sans lecture, une voix française et le son doivent être disponibles.' },
-  { question: 'La couverture complète du CP au CM2 est-elle déjà disponible ?', answer: 'Non. C’est l’objectif du projet. Le catalogue actuel est une démonstration organisée en fondations de lecture, mots et phrases, morphologie et compréhension. Les contenus et les critères de progression doivent encore être validés pédagogiquement.' }
+  {
+    question:'Mon enfant ne reconnaît pas encore les lettres. Par où commencer ?',
+    answer:'Dans Jouer, choisissez la première activité de lettres. L’enfant retrouve une forme parmi deux cartes, même s’il ne sait pas la nommer. Si une histoire l’attire davantage, ouvrez Lire et écoutez la première page ensemble.'
+  },
+  {
+    question:'Quelle différence entre Jouer, Apprendre et Lire ?',
+    answer:'Jouer propose une mission de huit exercices. Apprendre permet de toucher une lettre, une syllabe ou un mot pour l’écouter librement. Lire ouvre les histoires du compagnon choisi. Vous pouvez passer de la découverte à une histoire sans avoir terminé une mission.'
+  },
+  {
+    question:'Comment trouver les 36 histoires ?',
+    answer:'Chaque compagnon a six histoires. À l’accueil, touchez le personnage pour choisir Lola la licorne, Arthur le chevalier, Alma la princesse, Malo le pirate, Naya la sirène ou Pico le dragon. Revenez à l’accueil puis touchez Lire. Changer de compagnon conserve le niveau de jeu et les marque-pages.'
+  },
+  {
+    question:'À quoi servent le livre ouvert et la loupe ?',
+    answer:'Le livre ouvert lit deux ou trois phrases à la suite. La loupe montre un mot à la fois, puis la phrase entière. Le livre est sélectionné à la première visite. Le navigateur retient ensuite le dernier mode choisi.'
+  },
+  {
+    question:'Comment réécouter une seule phrase ?',
+    answer:'En mode Livre, touchez directement la phrase. Pour entendre toute la page, touchez le haut-parleur sous le texte. La flèche de droite change de page et l’étoile termine l’histoire.'
+  },
+  {
+    question:'Pourquoi le « e » de « perle » est-il gris ?',
+    answer:'La loupe montre les deux groupes écrits « per · le ». Le « e » final reste visible en gris. La voix prononce « perle » en une syllabe et les deux groupes s’éclairent ensemble. Le « l » s’entend bien.'
+  },
+  {
+    question:'Pourquoi la couleur avance-t-elle parfois avant la voix ?',
+    answer:'Le lecteur utilise les repères transmis par la voix du navigateur. Il estime le rythme des syllabes entre ces repères. Si la voix n’en fournit aucun, le décalage peut être plus marqué. Essayez une autre voix française ou passez à la loupe.'
+  },
+  {
+    question:'Que faire si la voix est absente ou prononce mal un mot ?',
+    answer:'Vérifiez le volume et le bouton du son. Ouvrez les réglages, puis « Pour les adultes » et « Voix et rythme ». Écoutez un exemple et essayez une autre voix française si elle est disponible. Vous pouvez aussi couper le son et lire vous-même.'
+  },
+  {
+    question:'Les lettres sont-elles lues par leur nom ou par leur son ?',
+    answer:'Dans Apprendre, la voix dit le nom des 26 lettres. Par exemple, elle dit « bé » pour B. Dans Jouer, les exercices de premiers sons utilisent notamment les voyelles a, i, o et u et des mots entiers à comparer. Toutes les consonnes ne sont pas proposées en sons isolés.'
+  },
+  {
+    question:'Comment adapter la difficulté des missions ?',
+    answer:'Pendant un exercice, touchez « Mon niveau ». Le signe moins propose une étape plus facile et le signe plus une étape plus difficile. Regardez l’exemple avec l’enfant. Ce choix concerne les exercices. Les histoires restent accessibles quel que soit le niveau.'
+  },
+  {
+    question:'Pourquoi les exercices se ressemblent-ils ?',
+    answer:'Une mission varie les exemples en gardant un même niveau de difficulté. Les exercices les moins vus reviennent en priorité. Quand l’enfant reprend une mission enregistrée, il retrouve les exercices déjà choisis.'
+  },
+  {
+    question:'Que se passe-t-il en cas d’erreur ?',
+    answer:'L’enfant peut réessayer sans perdre de point ni de vie. Pour obtenir un indice, touchez « Aide-moi », le bouton où le compagnon apparaît avec un point d’interrogation. Si le geste pose problème, montrez-le une fois, puis laissez l’enfant essayer sur un autre exemple.'
+  },
+  {
+    question:'Comment retrouver une lecture interrompue ?',
+    answer:'Sur le même navigateur, choisissez le même compagnon et rouvrez le livre marqué d’un signet. Une étoile indique une histoire terminée. Les marque-pages restent sur cet appareil et ne sont pas synchronisés.'
+  },
+  {
+    question:'Peut-on utiliser Azyl.it avec plusieurs élèves ?',
+    answer:'Oui, pour une activité collective ou accompagnée. Les résultats et les marque-pages sont communs aux utilisateurs d’un même profil de navigateur. Les guides Enseignants, AESH et ULIS proposent des exemples de séances et expliquent les limites du suivi.'
+  },
+  {
+    question:'Azyl.it couvre-t-il tout le programme du CP au CM2 ?',
+    answer:'La couverture est partielle. Azyl.it propose des exercices et des histoires à choisir avec l’enfant. Les résultats ne permettent ni de déterminer son niveau scolaire ni de poser un diagnostic. Le site ne remplace pas un enseignement ou un accompagnement spécialisé.'
+  }
 ];
+
 export const teacherFAQ = [
-  {question:'Comment utiliser Azyl.it pour travailler les syllabes en classe ?', answer:'L’enseignant choisit un objectif et le niveau correspondant, vérifie les exemples et la voix, puis accompagne une mission de huit exercices. Il observe les réponses et les aides demandées, puis propose un autre exemple à l’oral ou sur papier. Le site sert actuellement à l’entraînement ; il ne détermine pas seul le niveau ou la maîtrise de l’élève.'},
-  {question:'Un tableau de bord enseignant est-il disponible ?', answer:'Il n’existe pas de tableau de bord de classe. Les réglages adultes donnent accès aux fiches par objectif, à la préparation de la prochaine mission, à un bilan local, aux 40 derniers résultats et à leur export. Ce bilan distingue les réponses sans aide supplémentaire de celles avec aide ou nouvel essai ; il propose des exemples à reprendre si utile. Il ne mesure pas la maîtrise et ne sépare pas les élèves sur un appareil partagé. Les fiches et la préparation locale d’une mission sont disponibles en version à relire ; il n’y a ni affectation distante ni validation adulte obligatoire pour jouer.'},
-  {question:'Peut-on suivre plusieurs élèves sur une tablette partagée ?', answer:'Le prototype conserve un seul profil dans le navigateur. Plusieurs élèves sur ce profil mélangeraient leurs résultats. Il ne faut donc pas interpréter cet historique comme un suivi individuel de classe. Il n’existe pas encore de profils séparés, de compte enseignant ou de synchronisation entre appareils.'}
+  {
+    question:'Comment travailler une syllabe en classe ?',
+    answer:'Dans Apprendre, faites écouter « mi » dans « midi » et « fourmi ». Demandez si le son se trouve au début ou à la fin. Proposez ensuite « ami » sur papier et laissez l’élève montrer le groupe de lettres.'
+  },
+  {
+    question:'Puis-je préparer une mission pour un objectif précis ?',
+    answer:'Oui, lorsque le catalogue contient assez d’exercices pour cet objectif. Les fiches et la préparation locale d’une mission sont disponibles en version à relire avec votre équipe. La sélection concerne la prochaine mission sur cet appareil.'
+  },
+  {
+    question:'Comment savoir si un élève a lu seul ?',
+    answer:'Une étoile indique que l’élève a atteint la fin du livre. Pour observer sa lecture, coupez le son et proposez une phrase courte, puis demandez ce qui se passe. Le site ne reconnaît pas la parole et ne calcule aucun score de fluence.'
+  }
 ];
+
 export const pages = [
   {
-    path: '/parents/', title: 'Apprendre à lire à son rythme : guide parents | Azyl.it',
-    description: 'Découvrez Azyl.it : premiers jeux de lettres, petites missions, compagnons, réglages de lecture et état du projet. Des informations pour les parents et les enseignants.',
-    heading: 'Des jeux pour apprendre à lire, chacun à son rythme.', intro: 'Azyl.it est un site de jeux de lecture en français, sans compte nominatif, pour travailler les lettres, les sons et les syllabes. Ses missions de huit exercices et son espace Apprendre permettent de s’entraîner avec un compagnon. Le prototype reste à valider pédagogiquement.',
-    sections: [
-      { heading: 'Pourquoi Azyl.it ?', paragraphs: ['Apprendre à lire ne commence pas toujours par un mot entier. Certains enfants ont d’abord besoin de reconnaître une lettre, d’écouter un son ou de découvrir comment deux syllabes se rejoignent. Le projet part de ces petits apprentissages et permet de choisir une étape plus facile ou plus difficile.', 'L’objectif est de proposer une expérience accueillante aux enfants avec ou sans troubles des apprentissages, sans afficher leur classe et sans faire de l’erreur une punition. La compréhension de cette expérience et son intérêt pédagogique restent à évaluer auprès des publics concernés.'] },
-      { heading: 'Le jeu pour l’enfant, les explications pour vous', paragraphs: ['L’enfant retrouve un grand bouton de jeu, un compagnon illustré et des consignes orales. Les informations de cette rubrique sont sur des pages séparées : elles n’apparaissent ni au milieu d’une question ni après une réponse.', 'La licorne Lola, le chevalier Arthur, la princesse Alma, le pirate Malo, la sirène Naya et le dragon Pico accompagnent le parcours. Le choix du compagnon change les illustrations et les couleurs, sans attribuer un niveau ou une capacité à un personnage.'] },
-      { heading: 'Une mission courte et une difficulté choisie', paragraphs: ['Une mission comprend huit micro-exercices. La durée visée est de quatre à six minutes ; il n’y a pas de délai général imposé pour répondre. Le bouton maison arrête immédiatement la mission et ramène à l’accueil.', 'Le premier jeu consiste à retrouver une lettre parmi deux choix. L’enfant peut aussi ouvrir le choix du jeu et explorer les autres étapes avant de commencer. La difficulté n’augmente pas automatiquement à la fin d’une mission.'] },
-      { heading: 'Apprendre et écouter librement', paragraphs: ['Le bouton Apprendre, aussi visible que Jouer, ouvre les lettres, les syllabes et les mots à écouter. Les cartes affichent les lettres en majuscules et minuscules et les mots associés aux syllabes. Le jeu Écoute et trouve propose de retrouver un mot entendu parmi trois mots écrits, sans pénalité et avec réécoute.', 'L’exploration conserve la mission en cours. Le catalogue de syllabes est extensible et les contenus restent à valider pédagogiquement. Les cartes de lettres donnent leur nom ; les sons dans les mots peuvent différer. La qualité de la voix dépend du navigateur.'] },
-      { heading: 'Ce qui est disponible aujourd’hui', paragraphs: ['Le prototype contient 180 questions de démonstration, des réglages de lecture, une sauvegarde locale et des retours illustrés et vocaux. Le choix de réponse est complété par des associations de lettres, de la fusion de lettres en syllabes et de la construction de mots par clics successifs. Les autres interactions du catalogue, la synchronisation et la validation pédagogique restent à réaliser.'] }
+    path:'/parents/', audience:'POUR LES PARENTS',
+    title:'Apprendre à lire à la maison avec 36 histoires | Azyl.it',
+    description:'Choisissez une histoire en français, écoutez une phrase avec votre enfant et découvrez comment l’aider à déchiffrer un mot avec la loupe.',
+    heading:'Lire une première histoire ensemble',
+    intro:'Votre enfant veut savoir pourquoi le casque d’Arthur miaule ? Ouvrez Lire et choisissez « Le casque qui miaule ». Vous pouvez écouter une page, chercher un indice et garder la suite pour demain.',
+    sections:[
+      {heading:'Que choisir sur l’accueil ?', list:[
+        'Lire ouvre six histoires pour le compagnon affiché. Touchez le personnage sur l’accueil pour en choisir un autre et découvrir les 36 histoires en français.',
+        'Apprendre laisse l’enfant explorer à son rythme. Touchez une syllabe comme « ma », puis écoutez « maman » ou « matin ».',
+        'Jouer propose huit petits exercices. Si votre enfant débute, commencez par retrouver une lettre parmi deux cartes.'
+      ]},
+      {heading:'Une première lecture avec Arthur', example:true, list:[
+        'Choisissez Arthur le chevalier, puis Lire et la couverture avec le casque. Gardez le livre ouvert sélectionné pour écouter la page.',
+        'Quand l’enfant entend « Miaou ! », attendez avant de tourner la page. Demandez « À ton avis, qui se cache là ? » Un geste ou un dessin peut suffire.',
+        'Un peu plus loin, le casque avance sur quatre pattes. Demandez quel détail a donné une idée à l’enfant. Tournez la page ensemble pour vérifier.'
+      ]},
+      {heading:'Un mot résiste ? Essayez la loupe', paragraphs:[
+        'Touchez la loupe pour revenir au détail des mots. La flèche de droite avance d’un mot, puis permet de retrouver la phrase entière. Le haut-parleur répète ce qui est affiché.',
+        'Dans « La perle perdue » avec Naya, la loupe montre « per · le » et grise le « e » final. Dites le mot naturellement. L’enfant peut suivre les lettres avec son doigt sans ajouter un son à la fin.'
+      ],links:[{label:'Comprendre les syllabes écrites et les sons',href:'/demarche/'}]},
+      {heading:'Peut-on lire la même histoire plusieurs fois ?', paragraphs:[
+        'Oui. La première fois, laissez votre enfant écouter. La fois suivante, proposez-lui de dire la dernière phrase ou de raconter la surprise avec ses mots. S’il préfère simplement réécouter une phrase, il peut la toucher en mode Livre.',
+        'Pour faire une pause, revenez aux couvertures avec le bouton en forme de livres. Un signet indique où reprendre sur ce navigateur. Après la dernière page, l’étoile marque la fin du livre.'
+      ],links:[{label:'Retrouver les marque-pages et les réglages',href:'/donnees/'},{label:'Ajuster la voix et la taille des lettres',href:'/accessibilite/'}]}
     ]
   },
   {
-    path: '/demarche/', title: 'Notre démarche : lettres, sons et syllabes | Azyl.it',
-    description: 'Comprendre la progression prévue par Azyl.it : reconnaître les lettres, associer des sons, découvrir les syllabes et les assembler, sans montée automatique.',
-    heading: 'Apprendre à lire : lettres, sons, syllabes et compréhension.', intro: 'La démarche d’Azyl.it distingue les premiers apprentissages pour éviter de proposer un mot entier à un enfant qui découvre encore les lettres.',
-    sections: [
-      { heading: 'Quatre premières étapes distinctes', list: ['Les lettres : retrouver une lettre minuscule en grand parmi deux choix, sans avoir à la nommer.', 'Les premiers sons : écouter a, i, o et u et retrouver leur lettre ; les autres correspondances restent à développer.', 'Les syllabes : reconnaître de petites syllabes comme ma, mi, la et li.', 'L’assemblage : choisir et poser deux cartes syllabes dans l’ordre pour construire un petit mot.'], paragraphs: ['Une mission débutante reste dans la même étape pendant huit questions. Un modèle visuel est présent dans la reconnaissance des lettres et les constructions ; les propositions sont espacées et les interactions se font par clic, tap ou clavier.'] },
-      { heading: 'Choisir sans lire un nom de niveau', paragraphs: ['Le sélecteur présente un aperçu du jeu et deux commandes pour simplifier ou augmenter la difficulté. Depuis un exercice, le triangle valide et revient au jeu ; depuis l’accueil, la maison valide et revient à l’accueil. Il couvre les quatre premières étapes, les mots et phrases, la morphologie et la compréhension. Chaque changement est expliqué à voix haute.', 'Le choix direct reste libre. Une suggestion de progression peut apparaître après deux missions consécutives avec au moins sept réponses autonomes sur huit. Une réponse aidée ou un exercice de remplacement ne compte pas comme autonome. Cette règle du prototype n’est pas une mesure étalonnée du niveau de lecture.'] },
-      { heading: 'Aider sans sanctionner', paragraphs: ['Une erreur ne retire pas de récompense. Le compagnon reste présent et l’ampoule donne une aide. Les retours sont visuels et oraux : il n’est pas nécessaire de lire une phrase de félicitation ou de correction.', 'Après une bonne réponse, les choix disparaissent. La réponse trouvée reste visible et une grande flèche donne accès à la suite. La huitième réussite termine la mission et affiche la célébration.'] },
-      { heading: 'Repères pour construire la progression', paragraphs:['Le projet distingue le nom des lettres, les correspondances écrites et sonores, le décodage et la compréhension. Le CSEN présente ces apprentissages et leur articulation. Ces ressources éclairent les travaux prévus ; elles ne constituent pas une validation d’Azyl.it.'], links:[{label:'CSEN : Enseigner la lecture, pourquoi et comment ça marche ?',href:'https://www.csen.education.gouv.fr/enseigner-la-lecture-pourquoi-et-comment-ca-marche/'},{label:'CSEN : Faciliter l’apprentissage de la lecture et de l’écriture',href:'https://www.csen.education.gouv.fr/publications/faciliter-apprentissage-lecture-ecriture/'}] },
-      { heading: 'Ce qui doit encore être enrichi', paragraphs: ['Le prototype propose maintenant des associations de lettres, de la fusion de lettres en syllabes et de la construction de mots par cartes. Une carte peut être retirée avant de terminer un assemblage. Ces jeux n’exigent aucun glisser-déposer. La lecture flash, la segmentation interactive et la remise en ordre des récits restent à développer.', 'Le projet vise à terme une couverture des apprentissages de lecture du CP au CM2. Cette couverture doit encore être documentée et validée ; elle n’est pas annoncée comme complète dans le prototype.'] }
+    path:'/demarche/', audience:'NOTRE DÉMARCHE',
+    title:'Des lettres aux histoires, la lecture guidée | Azyl.it',
+    description:'Découvrez le lien entre lettres, sons, syllabes écrites et lecture de phrases. Des exemples pour passer du déchiffrage à la compréhension d’une histoire.',
+    heading:'Du son entendu à l’histoire comprise',
+    intro:'Un enfant peut reconnaître « mi » dans « fourmi » et avoir besoin d’aide pour raconter ce que fait la fourmi. Azyl.it permet de travailler ces deux questions séparément ou dans une même lecture.',
+    sections:[
+      {heading:'Trois façons de travailler un même mot', example:true, list:[
+        'Dans Apprendre, écoutez « mi », puis « fourmi ». Demandez à l’enfant de lever la main quand il entend « mi ».',
+        'Dans Jouer, choisissez une mission de syllabes pour reconnaître des groupes de lettres à l’écoute. Les mots proposés peuvent varier.',
+        'Dans Lire, choisissez Arthur et « Le petit pont ». À la phrase « Une fourmi attend », demandez ce qui l’empêche de passer.'
+      ]},
+      {heading:'Le nom d’une lettre et le son dans un mot', paragraphs:[
+        'L’alphabet donne le nom des lettres. On y entend « bé » pour B. Dans « bateau », on entend « ba » en début de mot. Vous pouvez prononcer le mot lentement et montrer les lettres qui correspondent à ce que l’enfant entend.',
+        'Les jeux de premiers sons proposent notamment l’écoute de voyelles, la recherche d’un intrus et le comptage de sons dans des mots. Le catalogue ne couvre pas encore tous les sons isolés.'
+      ]},
+      {heading:'Pourquoi « perle » se lit en une seule fois', paragraphs:[
+        'En mode Mot à mot, la loupe indique des groupes écrits. Dans « per · le », le « l » se prononce et le « e » final reste muet. Les deux groupes se colorent ensemble quand la voix dit « perle ». Dans « Lo · la », les deux syllabes s’entendent successivement.',
+        'En mode Livre, la phrase conserve son orthographe habituelle. La couleur accompagne la voix. Selon les repères fournis par le navigateur, le rythme du surlignage peut être approximatif.'
+      ]},
+      {heading:'Passer du déchiffrage au récit', paragraphs:[
+        'Après avoir lu les mots un à un, revenez à la phrase. Demandez à l’enfant de montrer le personnage ou de raconter ce qui vient de changer. Pour aller plus loin, proposez-lui d’imaginer la suite avant de tourner la page.',
+        'Les exercices avancés permettent aussi de séparer les mots d’une phrase, de remettre des événements dans l’ordre et de pratiquer la lecture flash avec ou sans minuterie. Ces activités se trouvent dans Jouer.'
+      ]},
+      {heading:'Choisir la suite avec l’enfant', paragraphs:[
+        'Dans les premières étapes, après deux missions consécutives avec au moins sept réponses autonomes sur huit, une étape plus difficile peut être proposée. Vous gardez le choix du niveau. Ce repère interne ne mesure pas la maîtrise de la lecture.',
+        'Les ressources du Conseil scientifique de l’éducation nationale donnent des repères sur l’enseignement de la lecture. Elles ne constituent pas une validation du site. La couverture des apprentissages du CP au CM2 reste partielle.'
+      ],links:[
+        {label:'Enseigner la lecture, pourquoi et comment ça marche ?',href:'https://www.csen.education.gouv.fr/enseigner-la-lecture-pourquoi-et-comment-ca-marche/'},
+        {label:'Faciliter l’apprentissage de la lecture et de l’écriture',href:'https://www.csen.education.gouv.fr/publications/faciliter-apprentissage-lecture-ecriture/'}
+      ]}
     ]
   },
   {
-    path: '/accessibilite/', title: 'Accessibilité et confort de lecture pour les enfants | Azyl.it',
-    description: 'Consignes orales, grandes cibles, réglages de texte et retours illustrés : découvrez les adaptations présentes et les améliorations prévues dans Azyl.it.',
-    heading: 'Accessibilité des jeux de lecture : réglages et aides.', intro: 'Les réglages d’Azyl.it cherchent à rendre les activités plus faciles à percevoir et à utiliser. Leur présence ne remplace pas des essais d’usage avec les enfants.',
-    sections: [
-      { heading: 'Un parcours pensé pour les non-lecteurs', paragraphs: ['Le triangle lance le jeu, la flèche fait avancer, la maison retourne à l’accueil et l’ampoule demande de l’aide. Les choix sont illustrés. Les consignes sont prononcées après le premier geste et peuvent être réécoutées.', 'Le guidage oral nécessite le son et une voix française disponible dans le navigateur. Le premier exercice de reconnaissance visuelle reste réalisable sans audio. Un exercice qui nécessite l’écoute propose une alternative si le son est coupé ou indisponible.'] },
-      { heading: 'Des textes ajustables', list: ['Choix entre les polices système sans empattement, Verdana, Arial et des polices de confort si elles sont installées.', 'Taille des textes de lecture, espacement des lettres et interligne ajustables.', 'Coloration syllabique sur les contenus renseignés, si elle ne révèle pas la réponse.', 'Guide de lecture pour les textes concernés, utilisable au pointeur ou au clavier.'], paragraphs: ['Andika, Lexend et OpenDyslexic peuvent être sélectionnées lorsqu’elles sont installées sur l’appareil ; sinon une police sans empattement prend le relais. Le site n’inclut pas leurs fichiers. Les lettres muettes grisées et sons complexes soulignés s’appliquent uniquement aux mots annotés, hors exercices de discrimination. Leur couverture reste limitée et à relire.'] },
-      { heading: 'Des gestes simples et un écran calme', paragraphs: ['Les réponses utilisent de grandes cibles espacées. Aucun glisser-déposer fin n’est obligatoire. La navigation au clavier et un focus visible complètent le clic et le toucher.', 'Une seule question occupe l’espace de travail. Le compagnon reste petit et immobile pendant la réflexion et après une erreur ; les animations de célébration sont réservées à la fin de mission. La musique de fond est absente. Les petites animations respectent la préférence de réduction des mouvements lorsqu’elle est activée sur l’appareil.'] },
-      { heading: 'Des besoins différents, des choix individuels', paragraphs: ['Le projet prend en compte des besoins de lecture, d’attention, de langage et d’ergonomie motrice rencontrés notamment chez certains enfants Dys ou avec TDAH. Aucun réglage n’est présenté comme convenant automatiquement à tous les enfants.', 'Le périmètre reste la lecture. La dyscalculie n’est pas couverte ; la dyspraxie est prise en compte dans les interactions et les grandes cibles. Les contenus et l’autonomie de navigation doivent encore être validés pédagogiquement et en situation.'] }
-    ]
-  },
-  {
-    path: '/donnees/', title: 'Progression et données sur votre appareil | Azyl.it',
-    description: 'Où est sauvegardée la progression Azyl.it ? Découvrez le stockage local, l’effacement des données et les limites actuelles de la récupération sur un autre appareil.',
-    heading: 'Sauvegarde et données : votre progression reste sur cet appareil.', intro: 'Azyl.it conserve la progression dans le navigateur utilisé, sans transfert automatique vers un autre appareil. Elle ne demande pas de nom, de prénom ni d’adresse e-mail pour commencer.',
-    sections: [
-      { heading: 'Ce qui est sauvegardé', paragraphs: ['Le navigateur garde le compagnon, le jeu choisi, les réglages, l’état audio, les résultats des missions et le plan exact de la mission en cours. Il conserve aussi les 2 000 derniers exercices terminés, avec la date, le résultat sans aide supplémentaire, accompagné ou déclaré terminé, les tentatives et, uniquement si activée côté adulte, une durée de lecture déclarée, ainsi que des plans techniques de séquences précédentes, sans sélecteur de groupes dans l’interface. Le choix de voix, le rythme, les aides visuelles et l’éventuel objectif préparé pour la prochaine mission restent aussi sur ce navigateur. Ces informations servent à retrouver la même expérience lors d’une prochaine visite.', 'Le stockage peut être indisponible dans certaines configurations. Dans ce cas, la visite reste utilisable, mais sa progression ne peut pas être conservée après fermeture.'] },
-      { heading: 'Reprendre ou arrêter', paragraphs: ['Le bouton pause conserve la place et revient à l’accueil, où Continuer reprend le jeu. Fermer puis rouvrir la page permet aussi de reprendre une mission sauvegardée. Appuyer volontairement sur la maison abandonne la mission en cours et revient à l’accueil ; le prochain lancement repart au premier exercice. Les missions déjà terminées et les réglages restent conservés.', 'Depuis un exercice, valider le même niveau reprend le jeu ; valider un niveau différent commence une nouvelle mission et conserve les résultats déjà enregistrés. Depuis l’accueil, la maison du choix de niveau valide puis revient à l’accueil.'] },
-      { heading: 'Consulter l’historique', paragraphs: ['Dans les réglages, ouvrez « Pour les adultes » puis « Historique des exercices ». Un bilan décrit les résultats conservés par objectif travaillé, avec les réponses sans aide supplémentaire, les réponses accompagnées et des exemples à reprendre si utile. Les 40 derniers résultats détaillés sont affichés et l’historique avec son bilan peut être téléchargé. Un exercice terminé reste enregistré même si la mission est ensuite abandonnée.', 'Les résultats qui n’avaient pas été enregistrés dans les anciennes versions ne peuvent pas être reconstitués. L’historique reste sur ce navigateur et les résultats les plus anciens sont remplacés au-delà de 2 000 entrées.'] },
-      { heading: 'Effacer la progression', paragraphs: ['Ouvrez les réglages, puis la section « Pour les adultes » et « Gérer les données locales ». Une confirmation permet d’effacer le profil. Vous pouvez aussi effacer les données du site dans les réglages du navigateur.', 'Changer de navigateur, utiliser un autre appareil ou effacer les données locales ne transfère pas la progression. La synchronisation distante et le code avatar ne sont pas encore disponibles.'] },
-      { heading: 'Ressources utilisées par l’application', paragraphs: ['L’interface ne charge pas de publicité, de mesure d’audience ni de police distante. Les pages d’information peuvent être consultées sans JavaScript.', 'La voix utilise le service de synthèse disponible dans le navigateur. Selon la voix sélectionnée, son traitement peut être local ou dépendre d’un service du fournisseur de l’appareil ou du navigateur. Le fonctionnement de l’hébergement doit être pris en compte lors de la mise en ligne ; cette page décrit l’application actuelle, pas une certification de conformité.'] }
-    ]
-  },
-  {
-    path: '/questions/', title: 'Questions des parents sur les jeux de lecture | Azyl.it',
-    description: 'Réponses sur le niveau de départ, les exercices, les erreurs, la voix et la sauvegarde locale dans la version actuelle des jeux de lecture Azyl.it.',
-    heading: 'Questions sur les jeux de lecture, la voix et la progression.', intro: 'Ces réponses décrivent la version actuelle du projet. Les fonctions encore prévues sont distinguées de celles qui peuvent être utilisées.', faq,
-    sections: []
-  },
-  {
-    path:'/enseignants/', navLabel:'Enseignants', audience:'POUR LES ENSEIGNANTS',
-    title:'Jeux de lecture pour enseignants : syllabes et besoins des élèves | Azyl.it',
-    description:'Utiliser Azyl.it pour entraîner lettres, sons et syllabes en classe : objectifs de séance, observation des aides, adaptations et limites du suivi actuel.',
-    heading:'Jeux de lecture pour accompagner les élèves : guide enseignants.',
-    intro:'Azyl.it propose des jeux de lecture en français utilisables dans un temps d’entraînement accompagné. L’enseignant choisit ce qu’il souhaite travailler ; l’enfant garde une interface simple avec son compagnon, une tâche à la fois et des consignes rejouables.',
+    path:'/enseignants/', audience:'POUR LES ENSEIGNANTS',
+    title:'Lecture au CP et au CE1, jeux et histoires en classe | Azyl.it',
+    description:'Préparez dix minutes de lecture guidée en classe. Travaillez une syllabe, faites chercher un indice dans une histoire et observez ce que l’élève lit seul.',
+    heading:'Préparer une courte séance de lecture en classe',
+    intro:'Choisissez un objectif observable, comme retrouver une syllabe ou justifier une hypothèse avec un indice du texte. Les 36 histoires et les exercices peuvent servir de supports au CP, au CE1 ou selon les besoins de l’élève.',
     faq:teacherFAQ,
     sections:[
-      {heading:'Ce que vous pouvez utiliser aujourd’hui', paragraphs:['Le prototype propose la reconnaissance de lettres, l’écoute de voyelles, des syllabes simples et l’assemblage de mots avec deux cartes. Le niveau Syllabes comprend 40 exercices sur 32 syllabes simples et huit exercices de comptage syllabique. Assemblage comporte 60 constructions guidées et huit assemblages avec distracteur, sans modèle écrit. Chaque mission contient huit exercices, sans limite de temps pour répondre.', 'Apprendre permet d’écouter les lettres par leur nom, des syllabes et leurs mots associés. Les parcours avancés proposent aussi la lecture flash réglable, la segmentation interactive de phrases, des histoires à remettre en ordre et une lecture déclarée terminée. Le temps de cette lecture peut être conservé côté adulte, sans compte à rebours, sans reconnaissance vocale et sans score de fluence. Le catalogue reste partiel et ses contenus doivent être relus avant d’être intégrés à une séance.']},
-      {heading:'Préparer une courte séance autour d’un objectif', list:['Choisir une compétence précise à partir de vos observations, plutôt qu’un niveau de classe.', 'Vérifier les prérequis, les mots proposés et leur prononciation sur l’appareil utilisé.', 'Montrer la première interaction, puis laisser l’élève essayer une mission avec les aides nécessaires.', 'Observer séparément les difficultés de lecture, de compréhension de la tâche, de geste et d’écoute.', 'Proposer un exemple différent hors écran pour voir ce qui est réutilisé, puis décider de poursuivre, réexpliquer ou simplifier.'], paragraphs:['Par exemple : pour un élève qui reconnaît des lettres mais hésite sur ma et mi, une courte séance peut cibler la syllabe entendue. Une réussite avec le modèle visible ou après une aide n’a pas la même signification qu’une réponse autonome sur un nouvel exemple. Cette proposition de séance reste à ajuster par l’enseignant ; ce n’est pas un protocole d’évaluation validé.']},
-      {heading:'L’enfant reste libre de jouer et de progresser', paragraphs:['L’espace enseignant est facultatif et séparé du jeu. L’enfant peut commencer ou continuer sans compte enseignant, sans affectation de séance et sans attendre une validation adulte. Jouer, Apprendre, les aides et le choix du niveau restent accessibles. Les outils adultes prévus ne devront pas verrouiller son parcours.']},
-      {heading:'Adapter l’activité sans alourdir l’écran enfant', paragraphs:['Les réglages adultes permettent de modifier la taille, les espacements, l’interligne et certaines aides de lecture. Les interactions utilisent le clic, le toucher ou le clavier ; aucun glisser-déposer fin n’est obligatoire. Le compagnon reste discret pendant la réflexion et la voix peut être réécoutée. Le débit est lent par défaut ; les réglages adultes proposent trois vitesses, le choix parmi les voix françaises disponibles et une préécoute.', 'Les adaptations se choisissent en fonction des besoins observés, notamment de lecture, de langage, d’attention ou de motricité. Aucun réglage ne convient automatiquement à tous les élèves présentant un même trouble. L’observation et l’accompagnement humain restent nécessaires.']},
-      {heading:'Observer les réussites sans en faire une note', paragraphs:['L’historique local distingue les exercices réussis de manière autonome et ceux réalisés avec une erreur ou une aide ; il conserve aussi les tentatives. Il est accessible dans Réglages, Pour les adultes, Historique des exercices. Un bilan local regroupe les résultats par objectif travaillé et distingue les réponses sans aide supplémentaire des réponses accompagnées. Les derniers exercices accompagnés suggèrent des exemples à reprendre si utile. Certains exercices gardent un modèle visible : leur réussite ne démontre pas une lecture autonome. Le bilan et l’historique sont exportables au format JSON.', 'Ces traces d’entraînement ne mesurent pas à elles seules le niveau de lecture. Elles ne remplacent ni l’observation en classe, ni une évaluation pédagogique, ni les échanges avec les professionnels qui accompagnent l’élève. Le site ne réalise pas de diagnostic.']},
-      {heading:'Les limites à connaître sur un appareil partagé', paragraphs:['Un seul profil est actuellement stocké par navigateur. Si plusieurs élèves l’utilisent, leurs résultats se mélangent : cet historique ne peut alors pas servir à un suivi individuel. Il n’existe pas encore de gestion de classe, d’affectation de tâches à distance ou de tableau de bord enseignant.', 'Le site ne demande pas de nom d’élève pour commencer. Le stockage est local, sans synchronisation. La synthèse vocale dépend du navigateur et peut utiliser un service de son fournisseur. Les usages scolaires et les flux de données doivent être examinés avant toute mise en place d’un suivi partagé.']},
-      {heading:'Ce que le plan d’amélioration prévoit pour les enseignants', list:['Une matrice de compétences et de prérequis, pour identifier ce qui est couvert ou manque encore.', 'Relire les fiches adultes déjà disponibles : objectif, prérequis, exemples, limites, aide et réinvestissement hors écran.', 'Des contenus et audios relus avec des professionnels de la lecture.', 'Améliorer le bilan local descriptif par objectif déjà disponible et le relire avec des enseignants ; les incidents techniques ne sont pas des erreurs de lecture.', 'Relire et tester la préparation de la prochaine mission par objectif déjà disponible, sans menus ni groupes ajoutés à l’enfant.'], paragraphs:['Le bilan descriptif, les fiches par objectif et la préparation locale de la prochaine mission sont disponibles pour recette. Les fiches sont des propositions éditoriales non encore validées par un professionnel. Ces outils doivent être testés avec des enseignants et des élèves avant d’annoncer un gain d’apprentissage ou de temps de préparation.']},
-      {heading:'Repères pédagogiques et informations complémentaires', paragraphs:['Le CSEN présente l’intérêt d’identifier les besoins pour orienter et ajuster l’intervention pédagogique. Cette référence éclaire le plan ; elle ne valide pas Azyl.it et ne transforme pas ses résultats en évaluation étalonnée.'], links:[{label:'CSEN : Évaluer pour mieux aider',href:'https://www.csen.education.gouv.fr/evaluer-pour-mieux-aider/'},{label:'Comprendre la démarche d’Azyl.it',href:'/demarche/'},{label:'Accessibilité et confort de lecture',href:'/accessibilite/'},{label:'Sauvegarde et données locales',href:'/donnees/'}]}
+      {heading:'Dix minutes avec « Le trésor rond »', example:true, paragraphs:[
+        'L’objectif est de chercher ce qui se cache dans le sable en s’appuyant sur le récit. Choisissez Malo le pirate, puis Lire et la couverture avec un œuf. Pour garder la surprise, demandez d’abord ce que laisse deviner la couverture.'
+      ],list:[
+        'Deux minutes. Lisez le titre et recueillez deux hypothèses. Gardez-les au tableau, même si les élèves ne sont pas d’accord.',
+        'Quatre minutes. Écoutez les six premières pages. Touchez « Un trésor tout rond ! » pour réécouter la phrase. Demandez « Quel mot nous renseigne sur sa forme ? »',
+        'Deux minutes. Passez à la septième page. Écoutez les petits coups. Que pourrait contenir ce trésor ? Faites préciser ce que le bruit ajoute à l’indice précédent.',
+        'Deux minutes. Découvrez la tortue. Invitez un élève à raconter la scène en reprenant les deux indices, puis à expliquer ce qui lui a fait changer d’avis.'
+      ]},
+      {heading:'Écouter, déchiffrer, puis essayer seul', paragraphs:[
+        'Le livre ouvert lit une page de deux ou trois phrases. Touchez une phrase pour la réécouter. La loupe permet d’isoler un mot et d’observer ses groupes de lettres. Revenez ensuite au texte et coupez le son pour proposer une relecture.',
+        'Pour distinguer lecture et mémorisation, écrivez une nouvelle phrase au tableau, par exemple « Le ballon est rond. » Demandez à l’élève de retrouver « rond », puis de lire la phrase s’il le souhaite.'
+      ]},
+      {heading:'Préparer une mission de huit exercices', paragraphs:[
+        'Dans les réglages, ouvrez « Pour les adultes » puis « Préparer une séance et lire les fiches ». Consultez les prérequis, les exemples et les difficultés possibles. Vérifiez la prononciation sur l’appareil prévu avant la séance.',
+        'Jouer propose des exercices de lettres, de sons, de syllabes et d’assemblage. Les activités avancées incluent la lecture flash, la séparation des mots et la remise en ordre de récits. Apprendre permet d’explorer librement les exemples.',
+        'L’enfant peut aussi commencer sans compte enseignant et sans attendre une validation adulte.'
+      ]},
+      {heading:'Que noter après la séance ?', paragraphs:[
+        'Distinguez le geste, le déchiffrage et la compréhension. Vous pourriez écrire « L’élève retrouve le mot rond après réécoute et explique le bruit sans aide. » À la prochaine séance, proposez un autre mot à repérer.',
+        'Ouvrez « Historique des exercices » dans les réglages adultes. Un bilan local regroupe les résultats par objectif travaillé. Il distingue les réponses sans aide supplémentaire des réponses accompagnées. Les 40 derniers exercices sont visibles en détail. Les lectures de la bibliothèque ne sont pas notées.'
+      ]},
+      {heading:'Sur une tablette partagée', paragraphs:[
+        'Un seul profil est actuellement stocké par navigateur. Les élèves partagent les résultats, les réglages et les marque-pages. Gardez vos observations individuelles séparément. Le site ne propose ni tableau de bord de classe ni attribution de travail à distance.',
+        'Les exemples sont à adapter à la classe. Les contenus et la voix restent à vérifier avec les élèves. Le bilan ne constitue pas une évaluation étalonnée.'
+      ],links:[
+        {label:'Comprendre la sauvegarde et l’export',href:'/donnees/'},
+        {label:'Évaluer pour mieux aider, une ressource du Conseil scientifique de l’éducation nationale',href:'https://www.csen.education.gouv.fr/publications/evaluer-pour-mieux-aider/'}
+      ]}
     ]
-  }
-
+  },
+  {
+    path:'/accessibilite/', audience:'CONFORT DE LECTURE',
+    title:'Lecture avec audio, syllabes et réglages du texte | Azyl.it',
+    description:'Repérez les boutons du lecteur, ajustez la taille des lettres et les espacements, choisissez une voix française et apprenez à réécouter une phrase.',
+    heading:'Ajuster le texte et la voix pour lire à son rythme',
+    intro:'Si l’enfant perd sa ligne, commencez par lui demander de montrer où il en était. Essayez ensuite un seul changement, comme espacer les lignes ou écouter une phrase de nouveau.',
+    sections:[
+      {heading:'Se repérer dans le lecteur', list:[
+        'Le livre ouvert affiche deux ou trois phrases par page. La loupe montre un seul mot à la fois, puis la phrase complète.',
+        'Les flèches permettent de revenir ou d’avancer. Le haut-parleur sous le texte rejoue le passage. Dans le livre ouvert, toucher une phrase relance uniquement cette phrase.',
+        'Les livres rangés ramènent aux couvertures. L’étoile termine l’histoire et la flèche circulaire permet de la recommencer.',
+        'Au clavier, utilisez la touche Tabulation pour passer d’un bouton à l’autre, puis Entrée ou Espace pour l’activer.'
+      ]},
+      {heading:'Quand le texte paraît trop serré', example:true, paragraphs:[
+        'Ouvrez la roue dentée. Essayez d’abord une taille de lettres différente sur la même page. Si le regard passe d’une ligne à l’autre, ouvrez « Pour les adultes » et augmentez l’interligne. Un texte plus grand peut aussi nécessiter davantage de défilement.',
+        'Vous pouvez modifier l’espacement des lettres et la police. Andika, Lexend et OpenDyslexic dépendent des polices installées sur l’appareil. À défaut, le navigateur utilise une police sans empattement.'
+      ]},
+      {heading:'Quand la voix va trop vite', paragraphs:[
+        'Dans « Pour les adultes », ouvrez « Voix et rythme » pour essayer les voix françaises disponibles. Les trois vitesses proposées concernent les consignes et les exercices. Les livres utilisent leur propre débit lent.',
+        'Avec la loupe, l’enfant décide quand passer au mot suivant. Si la voix gêne sa lecture, coupez le son en haut de l’écran. Le haut-parleur sous le texte réactive le son pour réécouter.'
+      ]},
+      {heading:'Quand la couleur et le son se décalent', paragraphs:[
+        'Le surlignage utilise les débuts de mots signalés par la voix et estime la durée des syllabes. Certaines voix ne fournissent aucun repère. Si la couleur gêne l’enfant, essayez une autre voix ou suivez la phrase du doigt avec le son coupé.',
+        'Si le son manque, vérifiez le volume et essayez d’ouvrir le site dans le navigateur principal de l’appareil. La lecture audio nécessite une voix française disponible.'
+      ]},
+      {heading:'Adapter les exercices de Jouer', paragraphs:[
+        'Selon l’exercice, les réglages avancés permettent de limiter les choix, de montrer les lettres muettes ou d’utiliser un guide de ligne. Certaines activités nécessitent au moins trois cartes. La lecture flash peut se faire sans minuterie.',
+        'Dans les histoires, la loupe affiche directement les groupes écrits et grise certaines lettres muettes. Les réglages des exercices ne commandent pas ces repères.'
+      ],links:[{label:'Essayer une lecture accompagnée',href:'/aesh/'}]}
+    ]
+  },
+  {
+    path:'/donnees/', audience:'DONNÉES ET PROGRESSION',
+    title:'Marque-pages, historique et données locales | Azyl.it',
+    description:'Retrouvez une histoire ou une mission, consultez les résultats, exportez les exercices ou effacez les données enregistrées dans le navigateur.',
+    heading:'Où retrouver une lecture ou une mission ?',
+    intro:'Azyl.it garde les marque-pages, les réglages et la progression dans le navigateur utilisé. Pour retrouver votre place, ouvrez le site sur le même appareil, dans le même profil de navigateur.',
+    sections:[
+      {heading:'Reprendre une histoire', example:true, paragraphs:[
+        'Retrouvez le compagnon de l’histoire, puis touchez Lire. Le signet repère une histoire en cours. L’étoile indique un livre terminé. Ouvrir à nouveau ce livre relance la première page.',
+        'Chaque livre a son propre marque-page. Le navigateur retient aussi le dernier mode choisi. En mode Livre, la lecture reprend au début de la page qui contient le passage enregistré. Avec la loupe, elle reprend à l’étape mémorisée.'
+      ]},
+      {heading:'Reprendre une mission après avoir fermé la page', paragraphs:[
+        'Si vous fermez la page en cours de mission, rouvrez le site dans le même navigateur et choisissez Continuer. Attention, toucher la maison pendant un exercice arrête la mission et efface sa position. Les exercices déjà terminés restent dans l’historique.',
+        'Le navigateur conserve aussi le compagnon, le niveau de jeu, les aides visuelles, le son, la voix choisie et l’objectif éventuellement préparé pour une prochaine mission.'
+      ]},
+      {heading:'Consulter ou télécharger les résultats', paragraphs:[
+        'Ouvrez les réglages, puis « Pour les adultes » et « Historique des exercices ». Le bilan regroupe les résultats par objectif. Les 40 derniers exercices apparaissent en détail. Le navigateur conserve jusqu’à 2 000 résultats, puis remplace les plus anciens.',
+        'Les résultats indiquent notamment la date, les tentatives et les aides utilisées. Une option permet de conserver la durée de certains exercices de lecture dont l’enfant signale la fin. Les histoires de Lire ne donnent pas de note.',
+        'Le fichier JSON téléchargé contient l’historique des exercices, les groupes de missions et le bilan. Il ne contient pas les marque-pages et ne permet pas de restaurer un profil.'
+      ]},
+      {heading:'Utiliser un appareil partagé', paragraphs:[
+        'Les personnes qui utilisent le même profil de navigateur retrouvent les mêmes résultats et réglages. Choisir un autre compagnon ne crée pas de nouveau profil. Le site ne demande ni nom ni adresse électronique pour commencer.',
+        'Il n’y a pas de synchronisation entre appareils. Si le navigateur bloque le stockage ou efface les données à la fermeture, la progression peut disparaître.'
+      ]},
+      {heading:'Ce qui dépend du navigateur', paragraphs:[
+        'Les exercices et les marque-pages sont enregistrés localement. Pour lire à voix haute, le site utilise la synthèse vocale du navigateur. Selon la voix choisie, le texte peut être traité sur l’appareil ou par un service du fournisseur de la voix.',
+        'L’application ne charge ni publicité, ni outil de mesure d’audience, ni police distante. Les pages d’information restent consultables sans JavaScript.'
+      ]},
+      {heading:'Effacer les données du site', paragraphs:[
+        'Dans « Pour les adultes », choisissez « Gérer les données locales », puis confirmez « Effacer ma progression ». Cette opération supprime notamment les marque-pages, les réglages et les résultats de ce profil. Elle ne supprime pas les fichiers déjà téléchargés.',
+        'Effacer les données du site dans le navigateur supprime aussi la progression locale. Azyl.it ne propose pas de récupération à distance.'
+      ]}
+    ]
+  },
+  {
+    path:'/questions/', audience:'QUESTIONS FRÉQUENTES',
+    title:'Questions sur les histoires, les jeux et la voix | Azyl.it',
+    description:'Des réponses pour commencer à lire, choisir un compagnon, retrouver une histoire, comprendre les lettres grisées et régler le son sur Azyl.it.',
+    heading:'Vos questions sur la lecture et les jeux',
+    intro:'Choisissez une question dans le sommaire pour accéder directement à la réponse. Vous pouvez aussi parcourir les exemples avec votre enfant.',
+    sections:[], faq
+  },
+  ...inclusionPages
 ];
 
-// Shared adult pages live at the root; preserve existing bookmarks and search URLs.
 export const legacyRedirects = Object.fromEntries(['demarche','accessibilite','donnees','questions'].flatMap(name=>[[`/parents/${name}`,`/${name}/`],[`/parents/${name}/`,`/${name}/`]]));
-pages.push(...inclusionPages);
 const adultNavigationOrder=['/demarche/','/parents/','/enseignants/','/aesh/','/ulis/','/accessibilite/','/donnees/','/questions/'];
 const navigationLabels=['Notre démarche','Parents','Enseignants','AESH','ULIS','Accessibilité','Données','Questions'];
 for(const page of pages)page.navLabel=navigationLabels[adultNavigationOrder.indexOf(page.path)];

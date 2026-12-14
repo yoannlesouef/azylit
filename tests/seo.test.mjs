@@ -175,3 +175,26 @@ test('les pages ULIS et AESH sont distinctes, sourcées et ne créent pas de par
  const app=await readFile(new URL('../app/app.js',import.meta.url),'utf8');
  assert.ok(app.includes('href="/ulis/"'));assert.ok(app.includes('href="/aesh/"'));
 });
+
+test('les guides renvoient à des histoires et des passages du catalogue actuel',async()=>{
+  const {library}=await import('../app/books.js');
+  const {bookPage}=await import('../app/reader.js');
+  const books=Object.values(library).flat();
+  for(const path of ['parents','enseignants','questions']){
+    assert.ok(files.get(path+'/index.html').includes(books.length+' histoires'));
+  }
+  for(const [path,hero,title,index,phrase] of [
+    ['parents','knight','Le casque qui miaule',0,'Miaou !'],
+    ['demarche','knight','Le petit pont',2,'Une fourmi attend.'],
+    ['enseignants','pirate','Le trésor rond',5,'Un trésor tout rond !'],
+    ['aesh','mermaid','La perle perdue',0,'Naya cherche sa perle.'],
+    ['ulis','mermaid','La danse du crabe',0,'Un pas à droite.']
+  ]){
+    const book=library[hero].find(item=>item.title===title);
+    const html=files.get(path+'/index.html');
+    assert.ok(html.includes('class="guide-example"') && html.includes(title),path);
+    assert.ok(bookPage(book,index*2).scenes.some(scene=>scene.sentence===phrase),title);
+  }
+  assert.ok(files.get('donnees/index.html').includes('marque-page'));
+  assert.ok(files.get('accessibilite/index.html').includes('surlignage'));
+});
