@@ -4,13 +4,14 @@ import { HISTORY_LIMIT, GROUP_LIMIT, recoverGroups } from './missions.js';
 const validQuestionId = value => typeof value === 'string' && /^(n[1-4]|f[0-3])-[1-9][0-9]{0,2}$/.test(value);
 const validOrder = value => Array.isArray(value) && value.length >= 2 && value.length <= 4 && new Set(value).size === value.length && value.every(index => Number.isInteger(index) && index >= 0 && index < value.length);
 export const STORAGE_KEY = 'azylit.profile.v1';
-export const defaults = { bookmarks: {}, hero: 'unicorn', level: 0, beginnerStage: 0, beginnerWins: [0,0,0,0], onboarded: false, audio: true, settings: { font: 'sans-serif', size: 28, spacing: 0.05, line: 1.6, syllables: false, ruler: false, speechRate: DEFAULT_SPEECH_RATE, speechVoice: '', choiceLimit:4, reducedMotion:false, silentLetters:false, complexSounds:false, flashDuration:2000, measureReading:false }, completed: 0, assisted: 0, missionSequence: 0, groupSequence: 0, missionGroups: [], nextObjective:null, lastPlans: {}, exerciseHistory: [], session: null };
+export const defaults = { pageMode:true, bookmarks: {}, hero: 'unicorn', level: 0, beginnerStage: 0, beginnerWins: [0,0,0,0], onboarded: false, audio: true, settings: { font: 'sans-serif', size: 28, spacing: 0.05, line: 1.6, syllables: false, ruler: false, speechRate: DEFAULT_SPEECH_RATE, speechVoice: '', choiceLimit:4, reducedMotion:false, silentLetters:false, complexSounds:false, flashDuration:2000, measureReading:false }, completed: 0, assisted: 0, missionSequence: 0, groupSequence: 0, missionGroups: [], nextObjective:null, lastPlans: {}, exerciseHistory: [], session: null };
 export function freshProfile() { return structuredClone(defaults); }
 export function parseProfile(raw) {
   try {
     const data = JSON.parse(raw);
     if (!data || typeof data !== 'object') return freshProfile();
     const p = freshProfile();
+    p.pageMode = data.pageMode !== false;
     for (const {id} of heroes) {
       for (let i=0; i<6; i++) {
         const key = id + '-' + i, value = data.bookmarks?.[key];

@@ -100,3 +100,85 @@ test('les mots isolés tiennent compte de la phrase et les terminaisons restent 
   }
   assert.deepEqual(seen,new Set(expected.keys()));
 });
+
+test('Livre regroupe deux ou trois phrases sans perte et partage le marque-page',async()=>{
+  const {bookPage}=await import('../app/reader.js');
+  assert.equal(parseProfile('{"pageMode":true}').pageMode,true);
+  assert.equal(parseProfile('{"pageMode":"false"}').pageMode,true);
+  for (const book of Object.values(library).flat()) {
+    let offset=0, previous=0;
+    const scenes=[];
+    while (!position(book,offset).done) {
+      const page=bookPage(book,position(book,offset).page);
+      assert.ok([2,3].includes(page.scenes.length));
+      assert.equal(page.previous,previous);
+      assert.ok(page.next>offset);
+      for(let word=offset;word<page.next;word++) {
+        const step=position(book,word);
+        assert.equal(bookPage(book,step.page).number,page.number);
+        assert.ok(page.scenes.includes(step.scene));
+      }
+      scenes.push(...page.scenes);
+      previous=offset;
+      offset=page.next;
+    }
+    assert.deepEqual(scenes,book.pages);
+  }
+});
+
+test('les syllabes écrites gardent les lettres muettes sans ajouter de son',async()=>{
+  const {detailedGroups,writtenParts}=await import('../app/pronunciation.js');
+  const {detailedWord}=await import('../app/reader.js');
+  for(const [word,expected] of [
+    ['perle','per/l(e)'], ['lune','lu/n(e)'], ['porte','por/t(e)'],
+    ['table','ta/bl(e)'], ['pomme','pom/m(e)'], ['robe','ro/b(e)'],
+    ['dansent','dan/s(ent)'], ['vent','ven(t)'], ['le','le'], ['os','os'],
+    ['nuage','nu/a/g(e)'], ['trempé','trem/pé'], ['dessous','de/ssou(s)']
+  ]){
+    const parts=writtenParts(word);
+    const groups=detailedGroups(parts).flat();
+    assert.equal(groups.map(g=>g.text+(g.muted?'('+g.muted+')':'')).join('/'),expected);
+  }
+  for(const book of Object.values(library).flat()){
+    for(const scene of book.pages){
+      for(const parts of scene.words){
+        const html=detailedWord(parts);
+        assert.equal(html.replace(/<[^>]+>/g,''),parts.join(''));
+        assert.equal(html.match(/class="spoken-part"/g).length,parts.length);
+        assert.ok(detailedGroups(parts).flat().every(group=>group.text));
+      }
+    }
+  }
+});
+
+test('la perle de Naya est lue en une seule fois dans les deux modes',async()=>{
+  const {reader}=await import('../app/reader.js');
+  const hero=heroes.find(h=>h.id==='mermaid');
+  const book=library.mermaid[0];
+  const step=position(book,3);
+  assert.deepEqual(narration(step),[{text:'perle',highlight:0}]);
+  const detail=reader(book,3,hero,true,false);
+  assert.match(detail,/>per<\/span><span class="book-part color-1">l<span class="silent-letter">e<\/span>/);
+  const page=reader(book,3,hero,true,true);
+  assert.match(page,/class="sentence-part">perle<\/span>/);
+  assert.doesNotMatch(page,/silent-letter/);
+});
+
+test('les commandes illustrées présentent le livre en premier et conservent le choix de la loupe',async()=>{
+  const {reader,shelf}=await import('../app/reader.js');
+  const profile=parseProfile('{}');
+  assert.equal(profile.pageMode,true);
+  assert.equal(parseProfile('{"pageMode":false}').pageMode,false);
+  const hero=heroes[0],book=library[hero.id][0];
+  const libraryView=shelf(profile,hero);
+  assert.match(libraryView,/data-value="page" aria-pressed="true"[^]*data-value="words" aria-pressed="false"/);
+  const last=book.pages.reduce((total,page)=>total+page.words.length+1,0)-1;
+  for(const mode of [true,false]){
+    const firstView=reader(book,0,hero,true,mode);
+    assert.match(firstView,/aria-label="Réécouter[^"]*"[^>]*><svg/);
+    assert.match(firstView,/aria-label="(?:Page suivante|Mot suivant)"[^>]*><svg/);
+    assert.doesNotMatch(firstView, />(Livre|Mot à mot|Relire|Fin|Page suivante|Mot suivant)</);
+    assert.match(reader(book,last,hero,true,mode),/aria-label="Terminer le livre"[^>]*><svg[^]*#ffda59/);
+    assert.match(reader(book,last+1,hero,true,mode),/aria-label="Relire depuis le début"[^>]*><svg/);
+  }
+});

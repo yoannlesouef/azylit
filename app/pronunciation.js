@@ -81,3 +81,56 @@ export function isolatedWord(word, next) {
   const silentEndings = {penchent:'penche', dansent:'danse', brillent:'brille'};
   return Object.hasOwn(silentEndings,word) ? silentEndings[word] : word;
 }
+
+// Extra written groups within the last spoken syllable. Keep the spoken
+// boundaries intact so a silent e never triggers a separate utterance.
+const writtenEndings = new Map(`
+a/ge ai/le ai/les bal/le ber/ce bleue bou/che bou/le bran/che bra/sse
+brille brillent bri/se bru/me bu/te bâille ca/che cal/me car/te cas/que
+chan/te cha/ppe cha/sse cher/che clo/che co/re cou/pe cour/se cou/te
+cou/vre cra/be cra/que creu/se crie dan/se dan/sent don/ne dre/sse droi/te
+dée el/le en/tre fer/me feuille fie fi/le fi/xe flam/me flot/te fouille
+frai/se fê/te gar/de gau/che gies gli/sse gno/te gout/te goû/te grai/ne
+grai/nes gri/se grot/te joue lam/pe lan/ce lei/ne let/tre li/sse lla/ge
+llon/ne lon/ge lue lu/ne lè/che lè/ve l’an/cre l’î/le ma/ge man/que ma/rre
+ma/re mer/le mil/le mi/te mon/de mon/te mon/tre na/ne nei/ge nouille of/fre
+om/bre ou/vre par/le pa/sse pat/te pen/che pen/chent per/le pha/re pieu/vre
+pleu/re plon/ge pluie plu/me po/che poin/te pom/me por/te po/se pou/sse
+pè/te ra/ve reille rei/ne ren/tre res/te ro/be ron/ne ro/se rot/te rou/le
+rri/ve sa/ble sau/te sies/te si/gne son/ne souf/fle sou/pe sset/te sset/tes
+ssi/ne sè/me s’ou/vre ta/ble ta/te ten/te ti/ge ti/re ti/te tiè/me toi/le
+toi/les tom/be tour/ne tou/te tra/ce tra/ces trem/ble trou/ve tti/ne tue
+tê/te u/ne va/gues van/ce ver/re ver/se vet/te vi/de vi/te vi/ve voi/le
+vo/le î/le ô/te
+`.trim().split(/\s+/).map(entry => [entry.replace('/',''), entry.split('/')[0].length]));
+
+// Only mark endings known to be silent in the stories, e.g. "ent" in
+// "dansent" but not in "vent", or "s" in "bras" but not in "os".
+const silentFinals = new Set(`
+arrêt attend aux bas bat bois boit bondit bord bras cachons cent chat chaud
+chiot chocolat concert coud couleurs croit dans dedans dessous dessus descend
+devient deux dort dos drap escargot fait fend fleurs fourmis gros géant
+fond font fort froid gant grand grains haut jet lit luit mais met
+hoquet jaillit mont mot nid nuit palais pas pend perd petit peut pleut plus
+point pied pont port pot prend près puis reçoit revient répond
+rond sent sort souliers souris sous suit tait tend tout travers vent vers vert veut éteint
+voit voix yeux
+`.trim().split(/\s+/));
+
+export function detailedGroups(parts) {
+  const word = parts.join('').toLowerCase();
+  const last = parts.at(-1).toLowerCase();
+  const cut = writtenEndings.get(last);
+  let silent = 0;
+  if (cut !== undefined) silent = last.endsWith('ent') ? 3 : last.endsWith('es') ? 2 : 1;
+  else if (silentFinals.has(word)) silent = 1;
+  else if (['points','pieds','luisants'].includes(word)) silent = 2;
+
+  return parts.map((part,index) => {
+    if (index < parts.length - 1) return [{text:part, muted:''}];
+    const end = part.length - silent;
+    const muted = part.slice(end);
+    if (!cut || cut >= end) return [{text:part.slice(0,end), muted}];
+    return [{text:part.slice(0,cut), muted:''}, {text:part.slice(cut,end), muted}];
+  });
+}

@@ -1,6 +1,7 @@
+import { sentenceTracker } from './sentence-reading.js';
 import { writtenParts } from './pronunciation.js';
 import {library} from './books.js';
-import {shelf, reader, position, narration} from './reader.js';
+import {shelf, reader, position, narration, bookPage} from './reader.js';
 let bookIndex = 0;
 import {recordedVoiceEntries} from './recorded-content.js';
 import {renderAudioAccess,copyAudioLink} from './audio-access.js';
@@ -62,7 +63,7 @@ const icon = (name) => ({ audio: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v
 function avatar(h = hero(), big = false, mood = 'neutral') { return companionArt(h, big, mood); }
 function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); storageOK = true; } catch { storageOK = false; } }
 const nextPraiseVariation = createPraiseVariation();
-function speak(text, after = null, onFinished = null, useRecordings = true, onStart = null) {
+function speak(text, after = null, onFinished = null, useRecordings = true, onStart = null, onBoundary = null) {
   if (!profile.audio) {onFinished?.();return;}
   const file=useRecordings&&typeof window.Audio==='function'?voiceRecordings.next(text):null;
   if(!hasVoice&&!file){stopAudio();speechNotice=true;render();return;}
@@ -72,11 +73,16 @@ function speak(text, after = null, onFinished = null, useRecordings = true, onSt
     if(after)praiseTimer=setTimeout(()=>{if(request===speechRequest)speak(after);},450);
   };
   const failure=event=>{
-    if(request!==speechRequest||settled||['canceled','interrupted'].includes(event.error))return;
+    if(request!==speechRequest||settled)return;
+    if (['canceled','interrupted'].includes(event.error)) {
+      if (onBoundary) { settled=true; clearHighlight(); clearTimeout(speechStartTimer); voiceWaitCleanup?.(); }
+      return;
+    }
     settled=true;
     clearTimeout(speechStartTimer);voiceWaitCleanup?.();
     speechNotice=true;
-    if(activeUtterance){activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;activeUtterance=null;}
+    clearHighlight();
+    if(activeUtterance){activeUtterance.onboundary=null;activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;activeUtterance=null;}
     if(hasVoice)speechSynthesis.cancel();
     if(screen==='discover'){discoveryAudioError=true;if(discoveryState.quiz)discoveryState.quiz.heard=false;}
     else if(['mission','calibrate'].includes(screen)&&!feedback?.correct)exerciseAudioError=true;
@@ -87,6 +93,9 @@ function speak(text, after = null, onFinished = null, useRecordings = true, onSt
     const utterance=frenchUtterance(text,SpeechSynthesisUtterance,speechSynthesis.getVoices(),profile.settings);
     if (onStart) utterance.rate = 0.7;
     activeUtterance=utterance;
+    if (onBoundary) utterance.onboundary = event => {
+      if (started && !settled && request === speechRequest && activeUtterance === utterance) onBoundary(event);
+    };
     utterance.onstart=()=>{
       if(request!==speechRequest||settled||activeUtterance!==utterance)return;
       playbackStarted(); onStart?.();
@@ -119,7 +128,7 @@ function speak(text, after = null, onFinished = null, useRecordings = true, onSt
       if(request!==speechRequest||settled||started||!frenchVoices(speechSynthesis.getVoices()).length)return;
       voiceWaitCleanup?.();
       // Replace only a request which has never started, once a French voice is ready.
-      if(activeUtterance){activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;speechSynthesis.cancel();}
+      if(activeUtterance){activeUtterance.onboundary=null;activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;speechSynthesis.cancel();}
       play();
     };
     voiceWaitCleanup=()=>{clearTimeout(timeout);clearInterval(poll);speechSynthesis.removeEventListener?.('voiceschanged',ready);voiceWaitCleanup=null;};
@@ -141,7 +150,7 @@ function speak(text, after = null, onFinished = null, useRecordings = true, onSt
   synthesize();
 }
 
-function stopAudio() { clearHighlight(); recordedPlayer.stop(); speechRequest++; clearTimeout(praiseTimer); clearTimeout(speechStartTimer); voiceWaitCleanup?.(); if(activeUtterance){activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;activeUtterance=null;} if(hasVoice)speechSynthesis.cancel(); }
+function stopAudio() { clearHighlight(); recordedPlayer.stop(); speechRequest++; clearTimeout(praiseTimer); clearTimeout(speechStartTimer); voiceWaitCleanup?.(); if(activeUtterance){activeUtterance.onboundary=null;activeUtterance.onstart=null;activeUtterance.onend=null;activeUtterance.onerror=null;activeUtterance=null;} if(hasVoice)speechSynthesis.cancel(); }
 function playExerciseTarget(question,after=null,onFinished=null){
   if(question.mechanic==='reading'&&profile.session?.helpUsed)return speak(question.text,after);
   if(question.mechanic==='segment'&&profile.session?.helpUsed)return speak(completedText(question),after);
@@ -174,7 +183,7 @@ function header(focus = false) {
   return `<header class="header child-header ${focus ? 'exercise-header' : isHome ? 'home-header' : 'choice-header'}">${focus ? `<nav class="exercise-navigation" aria-label="Navigation du jeu"><button class="tool exit-picture" data-action="${['discover','library','reader'].includes(screen) ? 'discovery-home' : 'quit'}" aria-label="${['discover','library','reader'].includes(screen) ? 'Revenir à l’accueil sans modifier ma mission' : 'Arrêter l’exercice et revenir à l’accueil'}">${picture('home')}</button></nav>` : brand}${controls(focus || screen === 'difficulty' || (screen === 'onboarding' && step === 1))}</header>`;
 }
 function navigationGuidance() {
-  if (screen === 'library') return speak('Choisis une histoire avec ' + hero().name + '.');
+  if (screen === 'library') return speak('Choisis une histoire. Le livre lit toute la page. La loupe te montre un mot à la fois.');
   if (screen === 'reader') return readBook();
   if (screen === 'discover') return speak(discoveryGuidance(discoveryState));
   if (screen === 'mission' || screen === 'calibrate') return actions.repeat();
@@ -206,7 +215,7 @@ function render(focus = false) {
   document.body.dataset.screen = screen;
   document.body.dataset.reducedMotion=String(profile.settings.reducedMotion);
   const pages = { home, onboarding, mission, celebration, calibrate, calibrationResult, difficulty, discover:discoveryView,
-    library:()=>shelf(profile,hero()), reader:()=>reader(currentBook(),bookOffset(),hero(),profile.audio) };
+    library:()=>shelf(profile,hero()), reader:()=>reader(currentBook(),bookOffset(),hero(),profile.audio,profile.pageMode) };
   app.innerHTML = header(screen === 'mission' || screen === 'calibrate' || ['discover','library','reader'].includes(screen)) + renderAudioAccess({userAgent:window.navigator?.userAgent,href:window.location?.href,canSpeak:hasVoice||(typeof window.Audio==='function'&&recordedVoiceEntries.length>0),failed:speechNotice,audio:profile.audio}) + pages[screen]() + (!storageOK ? '<div class="storage-notice" role="status">La sauvegarde sur cet appareil est indisponible. Ta progression reste accessible pendant cette visite.</div>' : '');
   navigation.sync(screen + (screen === 'discover' ? ':' + discoveryState.page : ''), {screen,step,discoveryState,difficultyReturn,bookIndex});
   if (focus && !document.querySelector('dialog[open]')) document.querySelector('#main')?.focus();
@@ -528,24 +537,46 @@ function historyDialog() {
 function privacy() { confirmAction('Tes données restent ici', 'Ce prototype enregistre uniquement ton compagnon, ton parcours, tes réglages et ta progression dans ce navigateur. Il n’envoie pas ces données à un serveur et ne propose pas encore de code de récupération. Effacer les données du navigateur efface aussi ta progression. Tu peux tout supprimer ici.', 'Effacer ma progression', () => { stopAudio(); profile = freshProfile(); save(); screen = 'home'; render(true); announce('Ta progression a été effacée sur cet appareil.'); }); }
 const currentBook = () => library[profile.hero][bookIndex];
 const bookOffset = () => profile.bookmarks[currentBook().key] || 0;
-let highlighted;
+let highlighted, sentencePlayback;
+function highlightPart(index) {
+  highlighted?.classList.remove('listening');
+  highlighted = document.querySelector('#part-' + index);
+  highlighted?.classList.add('listening');
+}
 function clearHighlight() {
+  sentencePlayback?.stop();
+  sentencePlayback = null;
   highlighted?.classList.remove('listening');
   highlighted = null;
+}
+function readSentences(scenes, line = 0, single = false) {
+  const scene = scenes[line];
+  const prefix = profile.pageMode ? line + '-' : '';
+  const tracker = sentenceTracker(scene, i => highlightPart(prefix + i));
+  function finishLine() {
+    clearHighlight();
+    if (!single && line + 1 < scenes.length) readSentences(scenes,line+1);
+  }
+  speak(scene.sentence, null, finishLine, false, () => {
+    const picture = document.querySelector('#story-picture');
+    if (picture) picture.textContent = scene.art;
+    sentencePlayback = tracker;
+    tracker.start();
+  }, tracker.boundary);
 }
 function readBook() {
   if (!profile.audio) return;
   const step = position(currentBook(),bookOffset());
   if (step.done) return speak('Bravo ! Tu as lu tout le livre !');
+  if (profile.pageMode) return readSentences(bookPage(currentBook(),step.page).scenes);
+  if (!step.parts) return readSentences([step.scene]);
   const queue = narration(step);
   function play() {
     clearHighlight();
     const item = queue.shift();
     if (!item) return;
     speak(item.text,null,play,false,()=>{
-      if (item.highlight === undefined) return;
-      highlighted = document.querySelector('#part-' + item.highlight);
-      highlighted?.classList.add('listening');
+      if (item.highlight !== undefined) highlightPart(item.highlight);
     });
   }
   play();
@@ -557,10 +588,35 @@ function showBook(offset) {
   profile.bookmarks[currentBook().key] = offset;
   save();
   render(opening);
-  if (!opening) document.querySelector(position(currentBook(),offset).done ? '#main' : '[data-action="next-word"]')?.focus();
+  if (!opening) {
+    const next = profile.pageMode ? 'next-page' : 'next-word';
+    document.querySelector(position(currentBook(),offset).done ? '#main' : `[data-action="${next}"]`)?.focus({preventScroll:true});
+  }
   readBook();
 }
+const currentPage = () => bookPage(currentBook(),position(currentBook(),bookOffset()).page);
 const actions = {
+  'reading-mode'(button) {
+    const pageMode = button.dataset.value === 'page';
+    const guide = () => speak(pageMode ? 'On écoute toute la page.' : 'On lit un mot à la fois.');
+    if (profile.pageMode === pageMode) {
+      if (screen === 'library') guide();
+      return;
+    }
+    stopAudio();
+    profile.pageMode = pageMode;
+    save();
+    render();
+    document.querySelector(`[data-action="reading-mode"][aria-pressed="true"]`)?.focus({preventScroll:true});
+    if (screen === 'reader') readBook();
+    else guide();
+  },
+  'previous-page'() { showBook(currentPage().previous); },
+  'next-page'() { showBook(currentPage().next); },
+  'read-line'(button) {
+    if (!profile.audio) { profile.audio=true; save(); render(); }
+    readSentences(currentPage().scenes, Number(button.dataset.value), true);
+  },
   library() { stopAudio(); screen='library'; render(true); navigationGuidance(); },
   'open-book'(button) {
     bookIndex = Number(button.dataset.value);

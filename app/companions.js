@@ -52,6 +52,9 @@ export function companionArt(companion, big = false, mood = 'neutral') {
 }
 export function navigationPicture(kind) {
   const paths = {
+    bookshelf: '<path d="M10 83h80"/><rect x="14" y="23" width="17" height="53" rx="3"/><rect x="31" y="12" width="19" height="64" rx="3"/><path d="M15 37h15m2 25h17M55 25l16-5 16 51-16 5zM60 39l15-5"/>',
+    magnify: '<circle cx="41" cy="41" r="29"/><path d="m63 63 23 23" stroke-width="11"/><path d="M23 51l10-22 10 22m-16-7h12m12-5q13-7 11 5v8m0-7q-17-2-9 7h8" stroke-width="4"/>',
+    star: '<path d="m50 9 13 27 30 4-22 21 5 30-26-14-26 14 5-30L7 40l30-4z" fill="#ffda59" stroke="#8c5410" stroke-width="5"/>',
     'game-choice': '<rect x="8" y="19" width="37" height="57" rx="8"/><rect x="54" y="25" width="38" height="57" rx="8"/><text x="26" y="57" fill="currentColor" stroke="none" font-size="30" font-family="sans-serif" text-anchor="middle">a</text><text x="73" y="60" fill="currentColor" stroke="none" font-size="21" font-family="sans-serif" text-anchor="middle">ma</text>',
     challenge: '<path d="M15 80V60h23V42h23V24h24v56zM70 24V10m0 0h15l-5 6H70"/>',
     difficulty: '<path d="M17 32h28M59 68h28M73 54v28"/>',
