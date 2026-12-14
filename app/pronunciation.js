@@ -16,6 +16,22 @@ pi/co poi/sson por/ter pou/ssin re/garde re/vient re/çoit ru/ban
 ré/pond ré/pète sa/lue so/leil sou/liers sou/ris ta/xi tor/tue
 tou/cher tour/bi/llonne tra/vers trem/pé tro/ttine tré/sor voi/ci voi/là
 é/chappe é/cho é/coute é/teint é/toile é/toiles
+co/qui/llages bé/bé sé/cher in/specte co/quille a/boie ai/guille a/joute a/mi a/mis a/pplau/dissent a/pproche a/tchoum
+a/tte/rrissent a/vec ba/llons ba/nanes bi/sou bou/ger bui/sson ca/chette
+ca/rottes chan/gé chan/son cha/peau cha/ton cha/touille che/min
+chu/chote co/mmen/cer com/prend cou/ture cô/té dan/ser dau/phin de/hors
+de/mande der/nier der/nière de/rrière de/ssi/née di/spa/raît douce/ment
+dé/coiffe dé/passent dé/roule em/porte em/por/té en/fin en/tend fe/nêtre
+fer/mée ga/lop gar/dien gran/dit gri/mace gé/ants la/pin li/corne lu/eur
+lu/mière l’en/trée l’es/car/got ma/tin me/ner mon/tagne mur/mure mu/seau
+na/geoire nou/veau nou/velle o/reille o/reilles pal/miers par/fum par/mi
+pa/sser pa/ssée per/ro/quet per/sonne pe/tites pe/tits pin/ceau poi/ssons
+po/ser pour/tant ra/ttrape ra/yures re/co/mmence re/cule re/gardent re/lie
+re/mue re/nifle re/part re/pas re/quin re/tient re/tombe re/tourne re/trouve
+re/viennent ri/deau ro/cher ro/chers ro/seaux ré/sonne ré/u/nir ré/veille
+ré/vé/rence se/cond se/conde se/coue se/cret si/lence so/mmet sor/tie
+sou/dain sou/lève sou/pir tam/bour te/nir ti/ssu tour/bi/llon tra/verse
+tu/nnel vio/lon vo/ler é/carte é/claire é/lan trem/bler chau/sson pa/ssage
 `.trim().split(/\s+/);
 const dictionary = new Map(groups.map(entry => [entry.replaceAll('/',''), entry.split('/')]));
 
@@ -55,7 +71,13 @@ const sounds = {
   'l’o':'lot', 'l’em':'lent', cend:'sang', xi:'ksi', ïs:'isse', sants:'sang',
   leil:'leille', con:'qu’on', gâ:'gars', mis:'mi', jar:'jarre', li:'lit',
   ssous:'sous', ssus:'su', ssé:'cé', ssi:'si', sson:'son', ttend:'temps',
-  ttine:'tine', rrive:'rive', rrêt:'raie', poi:'poids', cham:'champ', gies:'ji'
+  ttine:'tine', rrive:'rive', rrêt:'raie', poi:'poids', cham:'champ', gies:'ji',
+  ger:'gé', ser:'sé', sser:'sé', bler:'blé', ner:'né',
+  mier:'mié', miers:'mié', nier:'nié', ment:'ment', née:'né',
+  seaux:'zo', ttrape:'trappe', pproche:'proche',
+  fum:'fin', tant:'temps', part:'par', mmence:'mence', cond:'gon',
+  nnel:'nelle', raît:'raie', ssons:'son', ssée:'cé',
+  llons:'long', phin:'fin', lop:'lot', tam:'temps', pir:'pire', mmet:'mais', llon:'yon', ssu:'su', plau:'plot', tte:'té'
 };
 
 export function syllableSound(part) {
@@ -68,18 +90,38 @@ const wordSounds = {
   dessine:['dé','sine'], descend:['dé','sang'], jaillit:['jaille','i'],
   toucher:['tout','ché'], goûter:['goût','té'], merci:['mer','si'],
   coquillage:['qu’au','qui','yage'], tourbillonne:['tour','bi','yonne'],
-  mouillé:['mouille','é'], écho:['é','qu’au'], levez:['le','vé']
+  mouillé:['mouille','é'], écho:['é','qu’au'], levez:['le','vé'],
+  second:['se','gon'], seconde:['se','gonde'], côté:['côte','té'],
+  coquillages:['qu’au','qui','yage'], commencer:['qu’on','ment','cé'],
+  recommence:['re','qu’on','mence'],
+  disparaît:['di','spa','raie'], doucement:['douce','ment'],
+  sécher:['sé','ché'], derrière:['dès','rière'], applaudissent:['a','plau','disse'],
+  atterrissent:['a','té','risse'], perroquet:['père','rot','quai'],
+  passage:['pas','sage'], poser:['peau','zé'],
+  rochers:['rot','ché'], rocher:['rot','ché'], dehors:['de','or'],
+  repart:['re','par'], secret:['se','cré'], roseaux:['rot','zo'],
+  retient:['re','tient'], dessinée:['dé','si','née'],
+  coquille:['qu’au','quille'], dépassent:['dé','passe'], regardent:['re','garde'],
+  museau:['mu','zo'], tourbillon:['tour','bi','yon'], comprend:['qu’on','prend'],
+  résonne:['ré','zone'], 'l’escargot':['laisse','quart','go'],
+  rayures:['rai','yure'], géants:['gé','an'], petits:['pe','ti'],
+  reviennent:['re','vienne'], grandit:['grand','dit'], pinceau:['pain','seau']
 };
 export function spokenParts(parts) {
   const word = parts.join('').toLowerCase();
   return Object.hasOwn(wordSounds,word) ? wordSounds[word] : parts.map(syllableSound);
 }
 
+const silentVerbs = new Set(`
+penchent dansent brillent cachent croisent croquent entrent figent filent
+flottent forment montent mènent servent sortent suivent tracent tremblent
+`.trim().split(/\s+/));
+
 // A word read on its own may lose cues supplied by the surrounding sentence.
 export function isolatedWord(word, next) {
-  if (word === 'plus' && next === 'haut') return 'plu';
-  const silentEndings = {penchent:'penche', dansent:'danse', brillent:'brille'};
-  return Object.hasOwn(silentEndings,word) ? silentEndings[word] : word;
+  if (word.toLowerCase() === 'plus' && (!next || ['haut','du','de','rien'].includes(next))) return 'plu';
+  if (silentVerbs.has(word.toLowerCase())) return word.slice(0,-2);
+  return word;
 }
 
 // Extra written groups within the last spoken syllable. Keep the spoken
@@ -102,6 +144,23 @@ ssi/ne sè/me s’ou/vre ta/ble ta/te ten/te ti/ge ti/re ti/te tiè/me toi/le
 toi/les tom/be tour/ne tou/te tra/ce tra/ces trem/ble trou/ve tti/ne tue
 tê/te u/ne va/gues van/ce ver/re ver/se vet/te vi/de vi/te vi/ve voi/le
 vo/le î/le ô/te
+al/gues ar/bre au/tre bai/sse blan/che blo/que bo/sse bot/te bul/le bul/les
+ca/chent cai/sse ca/pe ce/sse cet/te cha/que cho/se col/le co/que cor/de
+coui/ne cra/bes cri/que croi/sent cro/que cro/quent d’ai/le el/les en/trent
+fa/ce fau/sse fau/te feuilles fi/gent fi/lent flai/re flot/tent fon/ce for/ces
+for/me for/ment frap/pe fuient gran/de gran/des grat/te grif/fe grim/pe gui/de
+joie jus/te lai/sse li/gne lou/che l’au/tre man/ge mar/que mon/tent mè/ne
+mè/nent mê/me na/ge no/te om/bres pai/re pat/tes per/ce pier/re pin/ce
+pin/ces pis/te pla/ce pla/ge plan/che plan/ches plan/te pres/que prin/ce
+pri/se qua/tre quel/que queue queues ri/re ri/ve ro/che ro/ses ru/se ryth/me
+rê/ve sel/le ser/vent seu/le sor/tent sui/vent sè/che ta/pe tau/pe ter/re tin/te
+tou/che tou/tes tra/cent trem/blent trom/be va/gue veille vraie mous/se quille
+spec/te
+boie guille jou/te dis/sent ppro/che rris/sent na/nes chet/te rot/tes touille
+tu/re man/de niè/re rriè/re née coiffe pa/ssent rou/le nê/tre mée ma/ce
+cor/ne miè/re trée ta/gne mu/re geoire vel/le reilles son/ne ti/tes ttra/pe
+yu/res mmen/ce cu/le gar/dent lie mue ni/fle vien/nent son/ne veille ren/ce
+con/de coue len/ce tie lè/ve ver/se clai/re ssa/ge
 `.trim().split(/\s+/).map(entry => [entry.replace('/',''), entry.split('/')[0].length]));
 
 // Only mark endings known to be silent in the stories, e.g. "ent" in
@@ -115,6 +174,9 @@ hoquet jaillit mont mot nid nuit palais pas pend perd petit peut pleut plus
 point pied pont port pot prend près puis reçoit revient répond
 rond sent sort souliers souris sous suit tait tend tout travers vent vers vert veut éteint
 voit voix yeux
+amis ballons becs blanc bond bout bouts brun chemin comprend coup coups court
+cœurs dent doux droit entend faut fois grandit long part poils prix rend repart repas retient saut sont
+tient trois trop tronc vingt vont poissons palmiers rochers
 `.trim().split(/\s+/));
 
 export function detailedGroups(parts) {
@@ -122,9 +184,10 @@ export function detailedGroups(parts) {
   const last = parts.at(-1).toLowerCase();
   const cut = writtenEndings.get(last);
   let silent = 0;
-  if (cut !== undefined) silent = last.endsWith('ent') ? 3 : last.endsWith('es') ? 2 : 1;
+  if (word === 'fuient') silent = 3;
+  else if (cut !== undefined) silent = last.endsWith('ent') ? 3 : last.endsWith('es') ? 2 : 1;
   else if (silentFinals.has(word)) silent = 1;
-  else if (['points','pieds','luisants'].includes(word)) silent = 2;
+  else if (['points','pieds','luisants','petits','géants'].includes(word)) silent = 2;
 
   return parts.map((part,index) => {
     if (index < parts.length - 1) return [{text:part, muted:''}];

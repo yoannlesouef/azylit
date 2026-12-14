@@ -145,7 +145,7 @@ test('Lire synchronise les syllabes, attend le clic et préserve la mission',asy
  f.click('next-word');f.click('next-word');f.click('next-word');
  assert.equal(f.spoken.at(-1).text,'Malo lit la carte.');
  f.click('next-word');
- assert.match(f.app.innerHTML,/2 \/ 6/);
+ assert.match(f.app.innerHTML,/2 \/ 18/);
  f.click('previous-word');
  assert.match(f.app.innerHTML,/Malo lit la carte/);
  assert.deepEqual(f.saved().session,session);
@@ -221,7 +221,7 @@ test('Livre lit la page entière, attend le clic et permet une écoute isolée',
  assert.equal(f.saved().pageMode,true);
  f.click('open-book',null,'0');
  assert.equal(f.app.innerHTML.match(/class="story-line"/g).length,2);
- assert.match(f.app.innerHTML,/1 \/ 3/);
+ assert.match(f.app.innerHTML,/1 \/ 9/);
  const first=f.spoken.at(-1);
  assert.equal(first.text,'Lumi voit un nuage.');
  first.onstart();
@@ -252,9 +252,9 @@ test('Livre lit la page entière, attend le clic et permet une écoute isolée',
  f.click('next-word');
  f.click('reading-mode',null,'page');
  assert.equal(f.saved().bookmarks['unicorn-0'],bookmark+1);
- assert.match(f.app.innerHTML,/2 \/ 3/);
+ assert.match(f.app.innerHTML,/2 \/ 9/);
  f.click('previous-page');
  assert.equal(f.saved().bookmarks['unicorn-0'],0);
- f.click('next-page');f.click('next-page');f.click('next-page');
+ for(let i=0;i<9;i++) f.click('next-page');
  assert.match(f.app.innerHTML,/Bravo, tu as lu tout le livre/);
 });

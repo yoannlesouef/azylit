@@ -11,7 +11,7 @@ test('36 livres distincts, un mot à la fois puis une phrase par page',()=>{
     assert.equal(library[hero.id].length,6);
     for (const book of library[hero.id]) {
       titles.add(book.title);
-      assert.ok(book.pages.length > 0 && book.pages.length <= 20);
+      assert.ok(book.pages.length >= 16 && book.pages.length <= 20);
       let offset = 0;
       for (const scene of book.pages) {
         assert.ok(scene.art && scene.words.length && scene.words.length <= 7);
@@ -25,7 +25,7 @@ test('36 livres distincts, un mot à la fois puis une phrase par page',()=>{
         assert.equal(narration(position(book,offset++))[0].text,scene.sentence);
       }
       assert.ok(position(book,offset).done);
-      assert.equal(parseProfile(JSON.stringify({bookmarks:{[book.key]:offset}})).bookmarks[book.key],offset);
+      assert.equal(parseProfile(JSON.stringify({bookEdition:2,bookmarks:{[book.key]:offset}})).bookmarks[book.key],offset);
     }
   }
   assert.equal(titles.size,36);
@@ -181,4 +181,14 @@ test('les commandes illustrées présentent le livre en premier et conservent le
     assert.match(reader(book,last,hero,true,mode),/aria-label="Terminer le livre"[^>]*><svg[^]*#ffda59/);
     assert.match(reader(book,last+1,hero,true,mode),/aria-label="Relire depuis le début"[^>]*><svg/);
   }
+});
+
+test('les anciennes lectures reprennent au même passage, sans décaler deux fois le marque-page',()=>{
+  const book=library.unicorn[0];
+  const profile=parseProfile(JSON.stringify({bookmarks:{'unicorn-0':13,'dragon-5':42}}));
+  const resumed=position(book,profile.bookmarks[book.key]);
+  assert.equal(resumed.scene.sentence,'Lumi la goûte.');
+  assert.deepEqual(resumed.parts,['Lu','mi']);
+  assert.equal(position(library.dragon[5],profile.bookmarks['dragon-5']).done,true);
+  assert.deepEqual(parseProfile(JSON.stringify(profile)).bookmarks,profile.bookmarks);
 });
