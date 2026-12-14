@@ -227,7 +227,7 @@ function home() {
   <path d="M14 20Q40 16 60 31Q80 16 106 20V71Q83 67 60 81Q37 67 14 71Z" fill="#fffdf3" stroke="#ad82bf" stroke-width="3"/>
   <path d="M60 32V80M73 40L96 34M73 51L96 45M73 62L90 57" stroke="#c3a6cd" stroke-width="4" stroke-linecap="round"/>
   <path d="M36 29L41 40L53 42L44 51L46 63L36 57L25 63L27 51L18 42L31 40Z" fill="#ffb534"/>
-  <path d="M81 19V41L87 35L93 39V17Z" fill="#ed7775"/></svg><span>Lire</span><small>Mes histoires</small></button></div></section></main><footer class="home-footer"><nav class="adult-header-links" aria-label="Informations pour les adultes"><a href="/demarche/">Notre démarche</a><a class="parents-top-link" href="/parents/">Parents</a><a class="teachers-top-link" href="/enseignants/">Enseignants</a><a class="aesh-top-link" href="/aesh/">AESH</a><a class="ulis-top-link" href="/ulis/">ULIS</a></nav></footer>`;
+  <path d="M81 19V41L87 35L93 39V17Z" fill="#ed7775"/></svg><span>Lire</span><small>Mes histoires</small></button></div></section></main><footer class="home-footer"><nav class="adult-header-links" aria-label="Informations pour les adultes"><a href="/demarche/">Notre démarche</a><a class="parents-top-link" href="/parents/">Parents</a><a class="teachers-top-link" href="/enseignants/">Enseignants</a><a class="aesh-top-link" href="/aesh/">AESH</a><a class="ulis-top-link" href="/ulis/">ULIS</a><a href="https://www.facebook.com/profile.php?id=61597804821354" target="_blank" rel="noopener noreferrer">Nous contacter sur Facebook</a></nav></footer>`;
 }
 function discoveryView() { return renderDiscovery(discoveryState,hasVoice||(typeof window.Audio==='function'&&recordedVoiceEntries.length>0),hero(),discoveryAudioError); }
 function dispatchDiscovery(button) {

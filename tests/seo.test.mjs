@@ -198,3 +198,12 @@ test('les guides renvoient à des histoires et des passages du catalogue actuel'
   assert.ok(files.get('donnees/index.html').includes('marque-page'));
   assert.ok(files.get('accessibilite/index.html').includes('surlignage'));
 });
+
+test('le contact Facebook figure dans les pieds de page de l’accueil et des guides',async()=>{
+  const app = await readFile(new URL('../app/app.js',import.meta.url),'utf8');
+  const link = '<a href="https://www.facebook.com/profile.php?id=61597804821354" target="_blank" rel="noopener noreferrer">Nous contacter sur Facebook</a>';
+  for (const html of [app, files.get('index.html'), ...pages.map(page=>files.get(page.path.slice(1)+'index.html'))]) {
+    const footer = html.match(/<footer\b[^]*?<\/footer>/)?.[0];
+    assert.ok(footer?.includes(link));
+  }
+});
