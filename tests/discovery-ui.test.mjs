@@ -176,7 +176,7 @@ test('Nuage garde son orthographe et attend la voix française pour lire nu puis
    u.onend();
  }
  f.click('next-word');
- assert.equal(f.spoken.at(-1).text,'Lumi voit un nuage.');
+ assert.equal(f.spoken.at(-1).text,'Lola voit un nuage.');
 });
 
 test('une seule phrase fluide, arrêt du surlignage à la fin, en mode muet ou en quittant la page',async()=>{
@@ -189,7 +189,7 @@ test('une seule phrase fluide, arrêt du surlignage à la fin, en mode muet ou e
  f.click('open-book',null,'0');
  for(let i=0;i<4;i++) f.click('next-word');
  const sentence=f.spoken.at(-1);
- assert.equal(sentence.text,'Lumi voit un nuage.');
+ assert.equal(sentence.text,'Lola voit un nuage.');
  sentence.onstart();
  assert.deepEqual([...active],['#part-0']);
  sentence.onboundary({charIndex:13,name:'word'});
@@ -223,7 +223,7 @@ test('Livre lit la page entière, attend le clic et permet une écoute isolée',
  assert.equal(f.app.innerHTML.match(/class="story-line"/g).length,2);
  assert.match(f.app.innerHTML,/1 \/ 9/);
  const first=f.spoken.at(-1);
- assert.equal(first.text,'Lumi voit un nuage.');
+ assert.equal(first.text,'Lola voit un nuage.');
  first.onstart();
  assert.deepEqual([...active],['#part-0-0']);
  first.onboundary({charIndex:13,name:'word'});

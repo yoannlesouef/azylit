@@ -11,7 +11,7 @@ Cette version intègre les retours sur les compagnons, l'autonomie des non-lecte
 
 | Sujet | Réalisé dans le prototype | À compléter ou à valider |
 | --- | --- | --- |
-| Compagnons | Licorne Lumi, chevalier Arthur, princesse Alma, pirate Malo, sirène Naya et dragon Pico, avec illustrations vectorielles distinctes et thème associé | Animations et variantes d'expression plus riches |
+| Compagnons | Licorne Lola, chevalier Arthur, princesse Alma, pirate Malo, sirène Naya et dragon Pico, avec illustrations vectorielles distinctes et thème associé | Animations et variantes d'expression plus riches |
 | Accueil | Action principale de jeu, choix du compagnon et accès illustré à la difficulté | Essais avec des enfants non lecteurs |
 | Information des parents | Espace HTML dédié en huit pages d’information et phrase cliquable près du logo : « Apprendre à lire, chacun à son rythme. » ; sous le logo sur petit écran ; absente des exercices | Vérification visuelle sur les appareils cibles |
 | Difficulté | Sélecteur unique avec aperçu, moins, plus et triangle, accompagné oralement ; sept positions | Validation de la compréhension des pictogrammes et de la progression |
@@ -75,7 +75,7 @@ L'application doit offrir une expérience fluide, bienveillante et non stigmatis
 
 ### 3.1 Onboarding (Première visite)
 1. **Choix du Compagnon (Obligatoire) :**
-   - L'enfant choisit parmi 6 types de compagnons aux silhouettes distinctes : une licorne (*Lumi*), un chevalier (*Arthur*), une princesse (*Alma*), un pirate (*Malo*), une sirène (*Naya*) et un dragon (*Pico*).
+   - L'enfant choisit parmi 6 types de compagnons aux silhouettes distinctes : une licorne (*Lola*), un chevalier (*Arthur*), une princesse (*Alma*), un pirate (*Malo*), une sirène (*Naya*) et un dragon (*Pico*).
    - Ce choix applique un thème chromatique doux, contrasté et adapté (couleurs primaires d'accentuation, illustrations du compagnon).
    - Le design doit être clair, moderne, attrayant et adapté aux enfants. Les illustrations et animations servent la compréhension et la motivation sans surcharger l'écran. Chaque type d'exercice comporte une mécanique ludique adaptée à la compétence travaillée. La lisibilité, la compréhension des interactions et l'intérêt des activités doivent être vérifiés lors d'essais avec des enfants représentatifs des publics cibles.
 2. **Choix du point de départ :**

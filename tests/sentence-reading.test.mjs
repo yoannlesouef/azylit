@@ -17,7 +17,7 @@ test('le surlignage conserve la ponctuation et les positions dans les 36 histoir
 });
 
 test('la voix recale la lecture à chaque mot et les syllabes avancent entre les repères',t=>{
-  const scene=library.unicorn[0].pages[0]; // Lumi voit un nuage.
+  const scene=library.unicorn[0].pages[0]; // Lola voit un nuage.
   const history=[];
   const tracker=sentenceTracker(scene,i=>history.push(scene.words.flat()[i]));
   let scheduled;
@@ -31,7 +31,7 @@ test('la voix recale la lecture à chaque mot et les syllabes avancent entre les
   tracker.boundary({name:'word',charIndex:10});
   tracker.boundary({name:'word',charIndex:13});
   scheduled();
-  assert.deepEqual(history,['Lu','mi','voit','un','nu','age']);
+  assert.deepEqual(history,['Lo','la','voit','un','nu','age']);
   assert.equal(scheduled,null);
 });
 

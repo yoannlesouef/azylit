@@ -91,7 +91,7 @@ L'expérience est pensée pour les enfants avec ou sans troubles des apprentissa
 
 L’accueil présente le compagnon et un grand bouton de jeu. Les choix sont illustrés et annoncés oralement. Le triangle lance le jeu, la flèche fait avancer, la maison permet une pause, le haut-parleur répète les consignes et l’ampoule demande un indice. Les réglages proposent des échantillons visuels. La gestion des données reste dans une section adulte repliée.
 
-Les six compagnons sont Lumi la licorne, Arthur le chevalier, Alma la princesse, Malo le pirate, Naya la sirène et Pico le dragon. Les anciens profils sont migrés sans effacer la progression.
+Les six compagnons sont Lola la licorne, Arthur le chevalier, Alma la princesse, Malo le pirate, Naya la sirène et Pico le dragon. Les anciens profils sont migrés sans effacer la progression.
 
 Le guidage vocal nécessite une voix française disponible et le son activé. La première action sur Jouer ou le haut-parleur déclenche la narration ; une validation auprès d’enfants non lecteurs reste nécessaire.
 

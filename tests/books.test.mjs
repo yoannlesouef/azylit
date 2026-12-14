@@ -187,8 +187,8 @@ test('les anciennes lectures reprennent au même passage, sans décaler deux foi
   const book=library.unicorn[0];
   const profile=parseProfile(JSON.stringify({bookmarks:{'unicorn-0':13,'dragon-5':42}}));
   const resumed=position(book,profile.bookmarks[book.key]);
-  assert.equal(resumed.scene.sentence,'Lumi la goûte.');
-  assert.deepEqual(resumed.parts,['Lu','mi']);
+  assert.equal(resumed.scene.sentence,'Lola la goûte.');
+  assert.deepEqual(resumed.parts,['Lo','la']);
   assert.equal(position(library.dragon[5],profile.bookmarks['dragon-5']).done,true);
   assert.deepEqual(parseProfile(JSON.stringify(profile)).bookmarks,profile.bookmarks);
 });

@@ -3,58 +3,58 @@ import { writtenParts } from './pronunciation.js';
 const stories = {
 unicorn: [
 `Le nuage rose
-☁️ Lumi voit un nuage.
+☁️ Lola voit un nuage.
 🩷 Il est rose.
 💧 Une goutte tombe.
 👃 Quel drôle de parfum !
-🦄 Lumi tend le nez.
+🦄 Lola tend le nez.
 💧 Ploc, sur le bout du nez !
 👀 La goutte est rose aussi.
-👅 Lumi la goûte.
+👅 Lola la goûte.
 🍓 Ça sent la fraise !
 🥛 Vite, un verre !
 🥛 Mais le verre reste vide.
 ☁️ Le nuage a filé !
-🌳 Lumi fouille le bois.
+🌳 Lola fouille le bois.
 👂 Elle entend un petit rire.
 🌿 Une corne sort du buisson.
 🦄 Une petite licorne se cache.
 ☁️ Sur sa tête, un nuage !
-🥛 Lumi sort un second verre.`,
+🥛 Lola sort un second verre.`,
 `La lune au bain
 🌙 La lune brille.
-🦄 Lumi la voit.
+🦄 Lola la voit.
 🪷 Elle flotte sur la mare.
 🐸 Une grenouille saute.
 💦 La lune se brise !
 😮 Mille bouts de lune flottent.
 🐸 La grenouille se cache.
-🦄 Lumi veut les réunir.
+🦄 Lola veut les réunir.
 🍃 Elle prend une grande feuille.
 🌊 Mais les bouts fuient !
 🤫 Un hibou chuchote un secret.
 🦉 Ne bouge plus du tout…
-🦄 Lumi retient son souffle.
+🦄 Lola retient son souffle.
 🐸 La grenouille aussi.
 🌕 Tout se calme.
 ✨ La lune revient.
 🐸 Un petit nez sort de l’eau.
 🌙 La lune lui fait un clin d’œil.`,
 `Le ruban du vent
-🎀 Lumi porte un ruban.
+🎀 Lola porte un ruban.
 🌬️ Le vent souffle.
 🪁 Le ruban vole.
-🦄 Lumi part au galop.
+🦄 Lola part au galop.
 🌾 Le blé lui chatouille le nez.
 💨 Atchoum !
 🔍 Où est le ruban ?
 🌳 Il pend à une branche.
 🐦 Un merle le tire.
-🎀 Lumi tire de son côté.
+🎀 Lola tire de son côté.
 🐦 Le merle tient bon.
 👂 Un cri monte des feuilles.
 🥚 Un œuf roule sur la branche !
-🦄 Lumi tend son ruban.
+🦄 Lola tend son ruban.
 🎀 Juste à temps !
 🥚 L’œuf se pose au creux du tissu.
 🪺 Le merle fait un nid.
@@ -62,12 +62,12 @@ unicorn: [
 🐣 Une petite tête passe par le nœud.`,
 `Le bal des fleurs
 🌷 Une fleur se penche.
-🦄 Lumi la salue.
+🦄 Lola la salue.
 🌻 Deux fleurs se penchent.
 🤔 Que font les fleurs ?
 🌷 Chut, le vent se tait.
 🌻 Toutes les fleurs se figent.
-🦄 Lumi se penche aussi.
+🦄 Lola se penche aussi.
 🌱 Sous terre, ça tape !
 🥁 Boum, boum, boum…
 🌱 Une bosse monte sous la mousse.
@@ -75,51 +75,51 @@ unicorn: [
 🥁 Une taupe joue du tambour !
 🎶 Le vent joue un air.
 💃 Les fleurs dansent !
-🦄 Lumi tourne aussi.
+🦄 Lola tourne aussi.
 🌷 Mais qui va mener le bal ?
 🐾 La taupe tend la patte.
-🦄 Lumi la prend.
+🦄 Lola la prend.
 🌼 Le pré est en fête.`,
 `La trace en or
 🐾 Une trace brille.
-🦄 Lumi la suit.
+🦄 Lola la suit.
 🌲 Elle passe sous un pin.
 🍄 Elle longe un gros champignon.
 🌊 Au bord du lac, plus rien.
-🦄 Lumi regarde sous une feuille.
+🦄 Lola regarde sous une feuille.
 🐾 Une trace, puis deux, puis trois !
 🌳 Elles montent le long du tronc.
 👂 Quelque chose glisse sur une branche…
-🍂 Une feuille tombe sur Lumi.
+🍂 Une feuille tombe sur Lola.
 🐌 Un escargot avance.
 ✨ Son dos luit.
 🌟 Il dessine une étoile.
-🦄 Lumi fait un vœu.
+🦄 Lola fait un vœu.
 🌠 Elle rêve de voler.
 🐌 Son ami lui montre le lac.
 🌌 Le ciel brille dans l’eau.
-🦄 Lumi saute de pierre en pierre.
+🦄 Lola saute de pierre en pierre.
 ✨ Elle court parmi les étoiles !`,
 `La nuit sans bruit
 🌌 La nuit tombe.
-🦄 Lumi ne dort pas.
+🦄 Lola ne dort pas.
 👂 Elle écoute le bois.
 🌲 Un bruit vient du creux du pin.
 👂 Toc, toc…
-🦄 Lumi frappe deux fois.
+🦄 Lola frappe deux fois.
 🌲 Toc, toc !
 😮 Qui lui répond dans le noir ?
 🦉 Un hibou chante.
 🍃 Une feuille craque.
 💧 Une goutte danse.
-🦄 Lumi frappe trois fois.
+🦄 Lola frappe trois fois.
 🌲 Toc, toc, toc !
 🌙 La lune éclaire le trou.
 🐦 Un petit pic sort la tête.
-🎵 Lumi tape du pied.
+🎵 Lola tape du pied.
 🐦 Le pic suit le rythme.
 🎵 Quel joli concert !
-💤 Lumi ferme les yeux.
+💤 Lola ferme les yeux.
 👂 Un dernier toc, tout doux.`
 ],
 knight: [

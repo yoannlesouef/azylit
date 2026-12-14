@@ -2,7 +2,7 @@ import {recordedSoundQuestions} from './recorded-content.js';
 import { extendContent } from './additional-content.js';
 import { beginnerBanks } from './foundations.js';
 export const heroes = [
-  { id: 'unicorn', name: 'Lumi', title: 'La licorne', color: '#79548d', pale: '#f1eaf4', symbol: '✦', message: 'Un petit mot, une grande découverte !' },
+  { id: 'unicorn', name: 'Lola', title: 'La licorne', color: '#79548d', pale: '#f1eaf4', symbol: '✦', message: 'Un petit mot, une grande découverte !' },
   { id: 'knight', name: 'Arthur', title: 'Le chevalier', color: '#346b7c', pale: '#e6eff1', symbol: '◆', message: 'On essaie ensemble, à ton rythme.' },
   { id: 'princess', name: 'Alma', title: 'La princesse', color: '#98546e', pale: '#f7e9ed', symbol: '♛', message: 'Chaque histoire commence avec toi.' },
   { id: 'pirate', name: 'Malo', title: 'Le pirate', color: '#9b593c', pale: '#f6ece1', symbol: '⚓', message: 'Chaque mot est un petit trésor !' },

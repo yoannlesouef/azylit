@@ -9,7 +9,7 @@ de/dans de/ssous de/vient des/cend de/ssine de/ssus dou/dou dé/bute
 dé/core dé/fi dé/fie dé/marre dé/passe en/core es/car/got fi/lé
 four/mi four/mis fro/mage ga/gné ge/lé goû/ter gre/nouille gri/gnote
 gâ/teau gé/ant hi/bou ho/quet hui/tième i/ci i/dée i/mite
-jail/lit jar/din jo/li le/vez lu/mi lui/sants l’em/brasse l’o/reille
+jail/lit jar/din jo/li le/vez lo/la lui/sants l’em/brasse l’o/reille
 ma/lo ma/ïs mer/ci mi/a mi/aou mouil/lé na/ya nu/age
 pa/lais pa/nier pa/pa pa/reil pa/tate pal/mier pe/tit pe/tite
 pi/co poi/sson por/ter pou/ssin re/garde re/vient re/çoit ru/ban
